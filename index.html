@@ -3,249 +3,244 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مِحوَر الزمن — التاريخ · الصف الأول الثانوي · ترم أول</title>
-<meta name="description" content="منصة تاريخ تفاعلية: خط زمن حي، ورشة المؤرخ لتحليل المصادر، خريطة، ومحرك إتقان يتذكّر أخطاءك. المحتوى منقول من كتاب الامتحان ٢٠٢٧ بصفحاته.">
-<meta name="theme-color" content="#1b1a17">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b1a17'/%3E%3Cpath d='M6 22h20M9 22l4-9 3 5 2-3 5 7' stroke='%23c08a2e' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>مِحوَر الزمن — آلة زمن التاريخ · الصف الأول الثانوي</title>
+<meta name="description" content="منصة تاريخ تفاعلية: اسحب الزمن وشوف العصر، حلّل مصادر أصلية في ورشة المؤرخ، وامتحن نفسك بأسئلة منقولة من كتاب الامتحان ٢٠٢٧ بصفحاتها.">
+<meta name="theme-color" content="#0d0f12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d0f12'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23d8a94a' stroke-width='2'/%3E%3Cpath d='M16 9v7l5 3' stroke='%23d8a94a' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 :root{
-  --papyrus:#f3e8d2; --papyrus-2:#e9dcc0; --surface:#fffdf7; --surface-2:#faf3e4;
-  --ink:#1b1a17; --ink-2:#4a453c; --ink-3:#7d766a;
-  --gold:#b07d20; --gold-2:#8d6318; --gold-soft:#f6e8c8;
-  --nile:#1f6f6b; --nile-2:#154f4c; --nile-soft:#dceceb;
-  --brick:#a63d2f; --brick-soft:#f7e3df;
-  --ok:#1f7a4d; --ok-soft:#dff2e7;
-  --line:#d9cdb2; --line-2:#c4b596;
-  --r:14px; --r-s:9px; --pill:999px;
-  --sh:0 1px 2px rgba(27,26,23,.06), 0 14px 30px -22px rgba(27,26,23,.5);
-  --sh-2:0 2px 6px rgba(27,26,23,.07), 0 30px 60px -34px rgba(27,26,23,.55);
+  --bg:#0c0e11; --bg-2:#12161b; --panel:#161b21; --panel-2:#1c222a; --panel-3:#232b35;
+  --sand:#e9dfc8; --sand-2:#c9bfa6; --mute:#8f9aa6;
+  --gold:#d8a94a; --gold-2:#b8862c; --gold-soft:rgba(216,169,74,.14);
+  --teal:#3fb6a8; --teal-soft:rgba(63,182,168,.14);
+  --brick:#d4705f; --brick-soft:rgba(212,112,95,.15);
+  --ok:#5ec98a; --ok-soft:rgba(94,201,138,.14);
+  --line:rgba(233,223,200,.14); --line-2:rgba(233,223,200,.24);
+  --r:16px; --r-s:10px; --pill:999px;
+  --sh:0 1px 0 rgba(255,255,255,.03) inset, 0 18px 40px -28px #000;
   --f-head:"Noto Kufi Arabic","Cairo","Segoe UI",Tahoma,sans-serif;
   --f-body:"Noto Sans Arabic","Cairo","Segoe UI",Tahoma,Arial,sans-serif;
   --f-text:"Noto Naskh Arabic","Traditional Arabic","Times New Roman",serif;
-  --wrap:1180px;
+  --wrap:1200px;
+  --era:#d8a94a;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--papyrus);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.8;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
-  background-image:radial-gradient(circle at 18% 12%,rgba(176,125,32,.10),transparent 42%),radial-gradient(circle at 82% 78%,rgba(31,111,107,.10),transparent 46%)}
-h1,h2,h3,h4{font-family:var(--f-head);line-height:1.5;margin:0 0 .35em;font-weight:700;letter-spacing:-.2px}
-h1{font-size:clamp(1.65rem,1.2rem+1.6vw,2.5rem)}
-h2{font-size:clamp(1.25rem,1.05rem+.8vw,1.7rem)}
-h3{font-size:1.08rem}
+body{margin:0;background:var(--bg);color:var(--sand);font-family:var(--f-body);font-size:16.5px;line-height:1.85;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(70% 50% at 50% -10%,color-mix(in srgb,var(--era) 22%,transparent),transparent 70%)}
+h1,h2,h3,h4{font-family:var(--f-head);line-height:1.45;margin:0 0 .35em;font-weight:700;letter-spacing:-.2px}
+h1{font-size:clamp(1.7rem,1.2rem+1.8vw,2.9rem)}
+h2{font-size:clamp(1.25rem,1.05rem+.8vw,1.75rem)}
+h3{font-size:1.06rem}
 p{margin:0 0 .85em}
-a{color:var(--nile);text-decoration:none}
+a{color:var(--teal);text-decoration:none}
 a:hover{text-decoration:underline}
 small{font-size:.82rem}
-.wrap{width:min(var(--wrap),100% - 32px);margin-inline:auto;position:relative;z-index:1}
+.wrap{width:min(var(--wrap),100% - 34px);margin-inline:auto;position:relative;z-index:1}
 .skip{position:absolute;inset-inline-start:-999px}
-.skip:focus{inset-inline-start:10px;top:10px;background:#fff;padding:8px 14px;border-radius:8px;z-index:99}
-.muted{color:var(--ink-3)}
-.center{text-align:center}
+.skip:focus{inset-inline-start:10px;top:10px;background:#fff;color:#000;padding:8px 14px;border-radius:8px;z-index:99}
+.muted{color:var(--mute)}
+.mono{font-variant-numeric:tabular-nums}
 
-/* ===== header ===== */
-.topbar{position:sticky;top:0;z-index:40;background:rgba(27,26,23,.96);color:#f5efe2;backdrop-filter:blur(8px);border-bottom:1px solid rgba(176,125,32,.35)}
-.topbar .row{display:flex;align-items:center;gap:14px;padding:10px 0}
-.brand{display:flex;align-items:center;gap:11px;color:#f7f1e3}
+/* nav */
+.top{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(12,14,17,.82);border-bottom:1px solid var(--line)}
+.top .row{display:flex;align-items:center;gap:12px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:11px;color:var(--sand)}
 .brand:hover{text-decoration:none}
-.brand-mark{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(160deg,#c08a2e,#8d6318);color:#1b1a17;font-family:var(--f-head);font-weight:700;font-size:1.05rem;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
-.brand b{display:block;font-family:var(--f-head);font-size:1.02rem;line-height:1.2}
-.brand span{display:block;font-size:.72rem;color:#c9bfa8;letter-spacing:.2px}
-.nav{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
-.nav button{background:none;border:0;color:#ded4bd;font-family:var(--f-body);font-size:.92rem;padding:8px 12px;border-radius:var(--pill);cursor:pointer}
-.nav button:hover{background:rgba(255,255,255,.08);color:#fff}
-.nav button[aria-current="true"]{background:var(--gold);color:#1b1a17;font-weight:700}
-.tools{display:flex;gap:6px;margin-inline-start:6px}
-.ibtn{width:38px;height:38px;border-radius:11px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#e8dfc9;cursor:pointer;display:grid;place-items:center;font-size:1rem}
-.ibtn:hover{background:rgba(255,255,255,.14)}
-.ibtn[aria-pressed="true"]{background:var(--gold);color:#1b1a17;border-color:var(--gold)}
-.progress-rail{height:3px;background:rgba(255,255,255,.12)}
-.progress-rail i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c08a2e,#e3c37a);transition:width .4s}
+.dial{width:38px;height:38px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;position:relative;flex:none}
+.dial::before,.dial::after{content:"";position:absolute;background:var(--gold);border-radius:2px}
+.dial::before{width:2px;height:11px;top:4px;transform-origin:bottom center;transform:rotate(35deg)}
+.dial::after{width:2px;height:8px;bottom:9px;transform-origin:top center;transform:rotate(25deg)}
+.brand b{display:block;font-family:var(--f-head);font-size:1rem;line-height:1.2}
+.brand span{display:block;font-size:.7rem;color:var(--mute)}
+.nav{display:flex;gap:2px;margin-inline-start:auto}
+.nav button{background:none;border:0;color:var(--sand-2);font-family:var(--f-body);font-size:.92rem;padding:8px 13px;border-radius:var(--pill);cursor:pointer;transition:.2s}
+.nav button:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav button[aria-current="true"]{background:var(--gold);color:#12100a;font-weight:700}
+.tools{display:flex;gap:6px}
+.ibtn{width:36px;height:36px;border-radius:11px;border:1px solid var(--line-2);background:rgba(255,255,255,.04);color:var(--sand-2);cursor:pointer;display:grid;place-items:center;font-size:.95rem}
+.ibtn:hover{background:rgba(255,255,255,.1);color:#fff}
+.ibtn[aria-pressed="true"]{background:var(--gold);color:#12100a}
+.rail{height:2px;background:rgba(255,255,255,.07)}
+.rail i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold-2),var(--gold));transition:width .5s}
 
-/* ===== hero ===== */
-.hero{position:relative;overflow:hidden;background:linear-gradient(175deg,#201f1b 0%,#2b2620 52%,#3a2f22 100%);color:#f7f1e3;border-bottom:1px solid rgba(176,125,32,.4)}
-.hero svg{position:absolute;inset-inline:0;bottom:0;width:100%;height:auto;opacity:.9}
-.hero .wrap{padding:56px 0 150px}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;letter-spacing:.5px;color:#e3c37a;border:1px solid rgba(227,195,122,.4);padding:5px 12px;border-radius:var(--pill);margin-bottom:16px}
-.hero h1{color:#fff;max-width:22ch;margin-bottom:.3em}
-.hero h1 em{font-style:normal;color:#e3c37a}
-.hero p.lede{font-size:1.06rem;color:#d9cfb8;max-width:56ch}
-.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid transparent;border-radius:var(--pill);padding:11px 20px;font-family:var(--f-body);font-size:.95rem;font-weight:600;cursor:pointer;background:var(--nile);color:#fff}
-.btn:hover{text-decoration:none;filter:brightness(1.06)}
-.btn.gold{background:linear-gradient(160deg,#c99a3f,#a8751f);color:#1b1a17}
-.btn.ghost{background:transparent;border-color:rgba(255,255,255,.3);color:#f0e8d5}
-.btn.sm{padding:7px 14px;font-size:.86rem}
-.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #e3c37a;outline-offset:2px}
+/* hero machine */
+.machine{position:relative;min-height:min(88vh,760px);display:grid;align-items:end;overflow:hidden;border-bottom:1px solid var(--line)}
+.scene{position:absolute;inset:0;z-index:0}
+.scene svg{position:absolute;inset-inline:0;bottom:0;width:100%;height:auto;min-height:62%}
+.scene .sky{position:absolute;inset:0;transition:background 1s ease}
+.scene .lvl{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
+.scene .lvl.on{opacity:1}
+.machine .wrap{padding:34px 0 150px}
+.tagline{display:inline-flex;align-items:center;gap:8px;font-size:.76rem;letter-spacing:.6px;color:var(--gold);border:1px solid rgba(216,169,74,.45);padding:5px 13px;border-radius:var(--pill);margin-bottom:18px;background:rgba(216,169,74,.07)}
+.machine h1{color:#fff;max-width:24ch;text-wrap:balance}
+.machine h1 em{font-style:normal;color:var(--gold)}
+.lede{color:#cfc7b4;font-size:1.05rem;max-width:58ch}
+.clock{display:flex;align-items:baseline;gap:14px;margin:8px 0 4px;flex-wrap:wrap}
+.clock .yr{font-family:var(--f-head);font-size:clamp(2.4rem,2rem+3vw,4.2rem);font-weight:700;color:var(--gold);line-height:1;letter-spacing:-1px}
+.clock .er{font-family:var(--f-head);font-size:1.05rem;color:#fff}
+.clock .ep{font-size:.8rem;color:var(--mute);border:1px solid var(--line-2);border-radius:var(--pill);padding:2px 10px}
+.ruler{margin:18px 0 10px}
+.ruler input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:38px;background:transparent;cursor:grab}
+.ruler input[type=range]:active{cursor:grabbing}
+.ruler input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:linear-gradient(90deg,var(--gold-2),var(--gold) 12%,var(--teal) 55%,var(--brick))}
+.ruler input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:linear-gradient(90deg,var(--gold-2),var(--gold) 12%,var(--teal) 55%,var(--brick))}
+.ruler input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:#fff;border:5px solid var(--gold);box-shadow:0 0 0 6px rgba(216,169,74,.22),0 8px 18px rgba(0,0,0,.5)}
+.ruler input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid var(--gold)}
+.ticks{display:flex;justify-content:space-between;font-size:.68rem;color:var(--mute);margin-top:2px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid transparent;border-radius:var(--pill);padding:11px 20px;font-family:var(--f-body);font-size:.95rem;font-weight:600;cursor:pointer;background:var(--gold);color:#14110a}
+.btn:hover{filter:brightness(1.08);text-decoration:none}
+.btn.teal{background:var(--teal);color:#062622}
+.btn.ghost{background:rgba(255,255,255,.05);border-color:var(--line-2);color:var(--sand)}
+.btn.sm{padding:7px 14px;font-size:.85rem}
+.btn:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
-/* ===== cards ===== */
-.grid{display:grid;gap:16px}
-.g3{grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+/* sections */
+.sec{padding:46px 0}
+.sec.alt{background:linear-gradient(180deg,rgba(255,255,255,.02),transparent);border-block:1px solid var(--line)}
+.kick{color:var(--gold);font-weight:700;font-size:.78rem;letter-spacing:.8px}
+.sec h2{display:flex;align-items:center;gap:12px}
+.sec h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line-2),transparent)}
+.grid{display:grid;gap:14px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 .g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--sh)}
-.card.flat{box-shadow:none}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--sh)}
 .card h3{margin-bottom:.25em}
-.card .tag{display:inline-block;font-size:.72rem;letter-spacing:.3px;background:var(--gold-soft);color:var(--gold-2);border-radius:var(--pill);padding:2px 10px;margin-bottom:10px;font-weight:700}
-.section{padding:44px 0}
-.section > .wrap > h2{display:flex;align-items:center;gap:12px}
-.section > .wrap > h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line-2),transparent)}
-.kicker{color:var(--gold-2);font-weight:700;font-size:.8rem;letter-spacing:.6px;text-transform:uppercase}
+.pill{display:inline-block;font-size:.72rem;background:var(--gold-soft);color:var(--gold);border-radius:var(--pill);padding:2px 10px;font-weight:700}
 
-/* ===== timeline ===== */
-.tl{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
-.tl-head{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--surface-2);flex-wrap:wrap}
-.tl-head b{font-family:var(--f-head)}
-.tl-zoom{margin-inline-start:auto;display:flex;gap:6px}
-.tl-zoom button{border:1px solid var(--line-2);background:#fff;border-radius:8px;padding:4px 10px;cursor:pointer;font-size:.85rem}
-.tl-track{position:relative;padding:22px 18px 8px;overflow-x:auto}
-.tl-lane{position:relative;height:74px;border-radius:10px;background:linear-gradient(90deg,#efe3c8,#f7efe0);border:1px solid var(--line);display:flex;overflow:hidden}
-.tl-seg{position:relative;border-inline-end:1px solid rgba(196,181,150,.7);display:flex;align-items:center;justify-content:center;padding:4px 6px;cursor:pointer;font-size:.78rem;text-align:center;color:var(--ink-2);transition:background .2s}
-.tl-seg:hover{background:rgba(176,125,32,.14)}
-.tl-seg[data-active="true"]{background:rgba(31,111,107,.16);color:var(--nile-2);font-weight:700}
-.tl-seg span{display:block;font-size:.68rem;color:var(--ink-3)}
-.tl-world{position:relative;height:52px;margin-top:8px;border-radius:10px;border:1px dashed var(--line-2);background:repeating-linear-gradient(45deg,#fbf6ea,#fbf6ea 8px,#f6eeda 8px,#f6eeda 16px);display:flex;overflow:hidden}
-.tl-world .tl-seg{border-inline-end:1px dashed var(--line-2);font-size:.72rem;background:transparent}
-.tl-world .tl-seg:hover{background:rgba(166,61,47,.1)}
-.tl-scale{display:flex;justify-content:space-between;font-size:.7rem;color:var(--ink-3);padding:6px 2px 0}
-.tl-detail{padding:16px 18px 20px;border-top:1px solid var(--line);background:var(--surface-2)}
-.tl-detail h3{margin-bottom:.2em}
-.tl-detail .facts{display:grid;gap:8px;margin:10px 0 0;padding:0;list-style:none}
-.tl-detail .facts li{display:flex;gap:9px;font-size:.94rem;color:var(--ink-2)}
-.tl-detail .facts li::before{content:"◆";color:var(--gold);font-size:.7rem;line-height:1.9}
-.src{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;color:var(--gold-2);background:var(--gold-soft);border-radius:var(--pill);padding:2px 10px;margin-top:10px}
+/* journey */
+.path{position:relative;padding-inline-start:34px}
+.path::before{content:"";position:absolute;inset-block:8px;inset-inline-start:11px;width:2px;background:linear-gradient(180deg,var(--gold),var(--teal),var(--brick),transparent)}
+.stop{position:relative;margin-bottom:12px}
+.stop::before{content:"";position:absolute;inset-inline-start:-30px;top:26px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--line-2)}
+.stop.done::before{background:var(--ok);border-color:var(--ok);box-shadow:0 0 0 5px rgba(94,201,138,.15)}
+.stop a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;color:inherit;transition:.2s}
+.stop a:hover{text-decoration:none;border-color:var(--gold);transform:translateX(-3px)}
+.stop .hd{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.stop .hd b{font-family:var(--f-head);font-size:1.02rem}
+.stop .hd small{color:var(--mute)}
+.stop .bar{height:5px;border-radius:99px;background:rgba(255,255,255,.08);margin-top:10px;overflow:hidden}
+.stop .bar i{display:block;height:100%;background:var(--ok);border-radius:99px}
+.seal{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:.7rem;font-family:var(--f-head);border:2px dashed var(--line-2);color:var(--mute);flex:none}
+.seal.on{border:2px solid var(--ok);color:var(--ok);background:rgba(94,201,138,.1)}
 
-/* ===== lesson ===== */
-.lesson-grid{display:grid;grid-template-columns:250px 1fr;gap:22px;align-items:start}
-.toc{position:sticky;top:70px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px}
-.toc b{font-family:var(--f-head);font-size:.9rem;display:block;margin-bottom:8px;color:var(--ink-2)}
-.toc a{display:block;font-size:.88rem;color:var(--ink-2);padding:6px 8px;border-radius:8px;border-inline-start:2px solid transparent}
-.toc a:hover{background:var(--surface-2);text-decoration:none}
-.toc a[data-active="true"]{border-inline-start-color:var(--gold);background:var(--gold-soft);color:var(--gold-2);font-weight:700}
-.reader{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:26px 28px;box-shadow:var(--sh);font-family:var(--f-text);font-size:1.12rem;line-height:2}
-.reader h2,.reader h3{font-family:var(--f-head)}
-.reader .src-line{font-family:var(--f-body);font-size:.78rem;color:var(--ink-3);border-inline-start:3px solid var(--gold);padding-inline-start:10px;margin:0 0 18px}
-.reader blockquote{margin:14px 0;padding:12px 16px;background:var(--gold-soft);border-inline-start:4px solid var(--gold);border-radius:0 var(--r-s) var(--r-s) 0;font-family:var(--f-text)}
-.reader ul{padding-inline-start:22px}
-.reader li{margin-bottom:.35em}
-.reader .def{background:var(--nile-soft);border:1px solid #bfdcd9;border-radius:var(--r-s);padding:12px 14px;margin:12px 0;font-family:var(--f-text)}
-.reader .def b{font-family:var(--f-head);color:var(--nile-2);display:block;font-size:.92rem;margin-bottom:4px}
-.reader table{width:100%;border-collapse:collapse;margin:14px 0;font-family:var(--f-body);font-size:.92rem}
-.reader th,.reader td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}
-.reader th{background:var(--surface-2);font-family:var(--f-head);font-size:.86rem}
+/* station */
+.stgrid{display:grid;grid-template-columns:270px 1fr;gap:22px;align-items:start}
+.side{position:sticky;top:72px;display:grid;gap:12px}
+.side .card{padding:14px}
+.side b{font-family:var(--f-head);font-size:.88rem;display:block;margin-bottom:8px;color:var(--sand-2)}
+.side a{display:block;font-size:.86rem;color:var(--mute);padding:5px 8px;border-radius:8px;border-inline-start:2px solid transparent}
+.side a:hover{background:rgba(255,255,255,.05);color:var(--sand);text-decoration:none}
+.miniruler{height:8px;border-radius:99px;background:rgba(255,255,255,.1);position:relative;overflow:hidden;margin:6px 0 4px}
+.miniruler i{position:absolute;top:0;bottom:0;background:var(--era);border-radius:99px;box-shadow:0 0 12px var(--era)}
+.dossier{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh)}
+.dossier .head{padding:24px 26px;background:linear-gradient(135deg,color-mix(in srgb,var(--era) 18%,transparent),transparent 70%);border-bottom:1px solid var(--line)}
+.dossier .body{padding:24px 26px;font-family:var(--f-text);font-size:1.12rem;line-height:2}
+.dossier .body h3{font-family:var(--f-head);margin-top:1.1em;color:#fff}
+.dossier .body ul{padding-inline-start:22px}
+.dossier .body li{margin-bottom:.3em}
+.dossier .body blockquote{margin:14px 0;padding:12px 16px;background:rgba(216,169,74,.09);border-inline-start:3px solid var(--gold);border-radius:0 10px 10px 0;font-family:var(--f-text)}
+.dossier .body .def{background:var(--teal-soft);border:1px solid rgba(63,182,168,.3);border-radius:10px;padding:12px 14px;margin:12px 0}
+.dossier .body .def b{font-family:var(--f-head);color:var(--teal);display:block;font-size:.85rem;margin-bottom:4px}
+.dossier table{width:100%;border-collapse:collapse;margin:14px 0;font-family:var(--f-body);font-size:.9rem}
+.dossier th,.dossier td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}
+.dossier th{background:var(--panel-2);font-family:var(--f-head);font-size:.82rem;color:var(--gold)}
+.src{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;color:var(--gold);background:var(--gold-soft);border-radius:var(--pill);padding:2px 10px;margin-top:10px}
 
-/* ===== quiz ===== */
-.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-bottom:14px;box-shadow:var(--sh)}
-.q .qmeta{display:flex;gap:8px;flex-wrap:wrap;font-size:.74rem;color:var(--ink-3);margin-bottom:8px}
-.q .qmeta i{font-style:normal;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--pill);padding:1px 9px}
-.q .stem{font-family:var(--f-text);font-size:1.08rem;margin-bottom:12px}
+/* quiz */
+.q{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-bottom:12px}
+.q .meta{display:flex;gap:8px;flex-wrap:wrap;font-size:.72rem;color:var(--mute);margin-bottom:8px}
+.q .meta i{font-style:normal;background:var(--panel-2);border:1px solid var(--line);border-radius:var(--pill);padding:1px 9px}
+.q .stem{font-family:var(--f-text);font-size:1.06rem;margin-bottom:12px;color:#fff}
 .opts{display:grid;gap:8px}
-.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);background:#fff;border-radius:11px;padding:10px 13px;cursor:pointer;font-family:var(--f-text);font-size:1rem;text-align:start;width:100%}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);background:var(--panel-2);border-radius:11px;padding:10px 13px;cursor:pointer;font-family:var(--f-text);font-size:1rem;text-align:start;width:100%;color:var(--sand)}
 .opt:hover{border-color:var(--gold);background:var(--gold-soft)}
-.opt b{font-family:var(--f-head);font-size:.82rem;color:var(--gold-2);min-width:18px}
-.opt[data-state="right"]{border-color:var(--ok);background:var(--ok-soft)}
-.opt[data-state="wrong"]{border-color:var(--brick);background:var(--brick-soft)}
-.explain{margin-top:10px;font-size:.92rem;background:var(--surface-2);border:1px dashed var(--line-2);border-radius:10px;padding:10px 12px;display:none}
-.explain.show{display:block}
-.explain b{font-family:var(--f-head);font-size:.82rem;color:var(--nile-2)}
+.opt b{font-family:var(--f-head);font-size:.8rem;color:var(--gold);min-width:18px}
+.opt[data-state="right"]{border-color:var(--ok);background:var(--ok-soft);color:#fff}
+.opt[data-state="wrong"]{border-color:var(--brick);background:var(--brick-soft);color:#fff}
+.exp{margin-top:10px;font-size:.92rem;background:var(--panel-2);border:1px dashed var(--line-2);border-radius:10px;padding:10px 12px;display:none;color:var(--sand-2)}
+.exp.show{display:block}
+.exp b{font-family:var(--f-head);font-size:.8rem;color:var(--teal)}
 
-/* ===== mastery ===== */
-.ring{--p:0;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--gold) calc(var(--p)*1%),#e8dcc2 0);position:relative;flex:none}
-.ring::after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--surface)}
-.ring span{position:relative;font-family:var(--f-head);font-size:.85rem;font-weight:700}
-.bar{height:8px;border-radius:var(--pill);background:#e8dcc2;overflow:hidden}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--nile),#3f9a94);border-radius:var(--pill);transition:width .5s}
+/* lab */
+.mission{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;margin-bottom:26px}
+.evidence{background:linear-gradient(160deg,#1b2129,#151a20);border:1px solid var(--line-2);border-radius:var(--r);padding:20px;font-family:var(--f-text);font-size:1.04rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{border:1px solid var(--line-2);background:var(--panel-2);border-radius:var(--pill);padding:6px 12px;font-size:.84rem;cursor:pointer;color:var(--sand-2)}
+.chip[aria-pressed="true"]{background:var(--gold);color:#14110a;border-color:var(--gold);font-weight:700}
+.moves{display:grid;gap:10px}
+.move{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-s);padding:12px 14px}
+.move label{font-family:var(--f-head);font-size:.86rem;display:block;margin-bottom:6px;color:#fff}
+.move textarea{width:100%;min-height:58px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-family:var(--f-text);font-size:1rem;background:var(--panel-2);color:var(--sand);resize:vertical}
+.move .hint{font-size:.76rem;color:var(--mute);margin-top:4px}
+
+/* dashboard */
 .stat{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line)}
 .stat:last-child{border-bottom:0}
-.stat .txt{flex:1;min-width:0}
-.stat .txt b{font-family:var(--f-head);font-size:.95rem;display:block}
-.stat .txt small{color:var(--ink-3)}
+.ring{--p:0;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--gold) calc(var(--p)*1%),rgba(255,255,255,.1) 0);position:relative;flex:none}
+.ring::after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--panel)}
+.ring span{position:relative;font-family:var(--f-head);font-size:.8rem;font-weight:700;color:#fff}
+.bar{height:7px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--ok));border-radius:99px}
 
-/* ===== workshop ===== */
-.ws{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.source-card{background:linear-gradient(160deg,#fffdf7,#f7eeda);border:1px solid var(--line-2);border-radius:var(--r);padding:20px;font-family:var(--f-text);font-size:1.05rem}
-.source-card .kind{font-family:var(--f-body);font-size:.72rem;background:var(--brick-soft);color:var(--brick);border-radius:var(--pill);padding:2px 10px;display:inline-block;margin-bottom:10px;font-weight:700}
-.moves{display:grid;gap:12px}
-.move{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-s);padding:12px 14px}
-.move label{font-family:var(--f-head);font-size:.88rem;display:block;margin-bottom:6px}
-.move textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-family:var(--f-text);font-size:1rem;background:#fff;resize:vertical}
-.move .hint{font-size:.78rem;color:var(--ink-3);margin-top:4px}
-
-/* ===== footer ===== */
-footer{background:#1b1a17;color:#c9bfa8;padding:30px 0;margin-top:40px;font-size:.88rem}
-footer .wrap{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-footer a{color:#e3c37a}
-
-/* ===== mobile ===== */
+footer{background:#080a0c;border-top:1px solid var(--line);color:var(--mute);padding:28px 0;font-size:.86rem;margin-top:40px}
+footer .wrap{display:flex;gap:14px;flex-wrap:wrap}
 @media (max-width:900px){
-  .lesson-grid{grid-template-columns:1fr}
-  .toc{position:static;display:flex;gap:6px;overflow-x:auto;padding:10px}
-  .toc b{display:none}
-  .toc a{white-space:nowrap;border-inline-start:0;border-bottom:2px solid transparent}
-  .toc a[data-active="true"]{border-bottom-color:var(--gold)}
-  .ws{grid-template-columns:1fr}
-  .hero .wrap{padding:40px 0 120px}
+  .stgrid{grid-template-columns:1fr}
+  .side{position:static;display:flex;overflow-x:auto;gap:8px}
+  .side .card{min-width:240px}
+  .mission{grid-template-columns:1fr}
   .nav{order:3;width:100%;overflow-x:auto;margin:0}
   .nav button{white-space:nowrap}
+  .machine .wrap{padding:26px 0 120px}
 }
 @media (max-width:560px){
   body{font-size:16px}
-  .reader{padding:18px 16px;font-size:1.06rem}
+  .dossier .body{padding:18px 16px;font-size:1.05rem}
   .brand span{display:none}
+  .clock .yr{font-size:2.6rem}
 }
-@media print{
-  .topbar,.nav,.tools,.hero-actions,.toc,footer,.tl-zoom{display:none!important}
-  body{background:#fff}
-  .card,.reader,.tl{box-shadow:none;border-color:#bbb}
-  .reader{font-size:12pt}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{.top,.nav,.tools,.ruler,.hero-actions,.side,footer{display:none!important}body{background:#fff;color:#111}.dossier,.q,.card{border-color:#ccc;background:#fff;color:#111}.dossier .body{color:#111}}
+body[data-theme="day"]{
+  --bg:#f6f1e6; --bg-2:#efe8d8; --panel:#fffdf8; --panel-2:#f7f1e3; --panel-3:#efe6d3;
+  --sand:#1d1b16; --sand-2:#4a4438; --mute:#6f6757;
+  --line:rgba(29,27,22,.14); --line-2:rgba(29,27,22,.24);
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-body[data-theme="night"]{
-  --papyrus:#15140f; --papyrus-2:#1c1a14; --surface:#201e18; --surface-2:#262319;
-  --ink:#f2ead6; --ink-2:#cfc5ad; --ink-3:#a49a85;
-  --line:#3a3527; --line-2:#4a4331; --gold-soft:#332b18; --nile-soft:#173231;
-}
-body[data-theme="night"] .opt{background:#241f18}
-body[data-theme="night"] .tl-lane{background:linear-gradient(90deg,#2a2519,#221f17)}
-body[data-theme="night"] .tl-world{background:repeating-linear-gradient(45deg,#221f17,#221f17 8px,#252117 8px,#252117 16px)}
-body[data-theme="night"] .source-card{background:linear-gradient(160deg,#221f18,#262219)}
-body[data-theme="night"] .move textarea{background:#1a1813;color:var(--ink)}
-body[data-theme="night"] .tl-zoom button{background:#241f18;color:var(--ink)}
+body[data-theme="day"] .top{background:rgba(246,241,230,.9)}
+body[data-theme="day"] .machine h1,body[data-theme="day"] .clock .er{color:#fff}
+body[data-theme="day"] .opt,body[data-theme="day"] .chip{background:#fff}
+body[data-theme="day"] .dossier .body h3{color:#111}
+body[data-theme="day"] .q .stem{color:#111}
 </style>
 </head>
-<body data-theme="day">
+<body data-theme="night">
 <a class="skip" href="#app">تخطَّ إلى المحتوى</a>
-<header class="topbar">
+<header class="top">
   <div class="wrap row">
-    <a class="brand" href="#/home" data-go="home">
-      <span class="brand-mark" aria-hidden="true">◷</span>
-      <span><b>مِحوَر الزمن</b><span>التاريخ · الصف الأول الثانوي · ترم أول</span></span>
-    </a>
+    <a class="brand" href="#/home"><span class="dial" aria-hidden="true"></span><span><b>مِحوَر الزمن</b><span>التاريخ · أولى ثانوي · ترم أول</span></span></a>
     <nav class="nav" aria-label="التنقل">
-      <button data-go="home" aria-current="true">الرئيسية</button>
-      <button data-go="timeline">خط الزمن</button>
-      <button data-go="lessons">الدروس</button>
-      <button data-go="lab">ورشة المؤرخ</button>
-      <button data-go="quiz">بنك الأسئلة</button>
-      <button data-go="dash">تقدُّمي</button>
+      <button data-go="home" aria-current="true">الآلة</button>
+      <button data-go="journey">الرحلة</button>
+      <button data-go="lab">المختبر</button>
+      <button data-go="bank">البنك</button>
+      <button data-go="me">سجلي</button>
     </nav>
     <div class="tools">
-      <button class="ibtn" id="btn-theme" aria-pressed="false" title="الوضع الليلي" aria-label="الوضع الليلي">☾</button>
-      <button class="ibtn" id="btn-font" aria-pressed="false" title="خط أكبر" aria-label="تكبير الخط">أ+</button>
-      <button class="ibtn" id="btn-print" title="طباعة الملخص" aria-label="طباعة">⎙</button>
+      <button class="ibtn" id="btn-theme" aria-pressed="false" title="نهاري" aria-label="تبديل الوضع">☀</button>
+      <button class="ibtn" id="btn-print" title="طباعة" aria-label="طباعة">⎙</button>
     </div>
   </div>
-  <div class="progress-rail"><i id="rail"></i></div>
+  <div class="rail"><i id="rail"></i></div>
 </header>
-
 <main id="app"></main>
-
-<footer>
-  <div class="wrap">
-    <span>مِحوَر الزمن — منصة تاريخ تفاعلية للصف الأول الثانوي، الفصل الدراسي الأول.</span>
-    <span class="muted">المحتوى منقول من كتاب الامتحان ٢٠٢٧ (الصف الأول الثانوي) مع ذكر رقم الصفحة لكل معلومة. ليست منشورًا رسميًا لوزارة التربية والتعليم.</span>
-  </div>
-</footer>
-
+<footer><div class="wrap">
+  <span>مِحوَر الزمن — منصة تاريخ تفاعلية للصف الأول الثانوي، الفصل الدراسي الأول.</span>
+  <span>المحتوى منقول من كتاب الامتحان ٢٠٢٧ (الصف الأول الثانوي) مع رقم الصفحة لكل معلومة. ليست منشورًا رسميًا لوزارة التربية والتعليم.</span>
+</div></footer>
 <script>
 const SRC='كتاب الامتحان ٢٠٢٧ — الصف الأول الثانوي، الفصل الدراسي الأول';
 const DATA={
@@ -372,239 +367,441 @@ const DATA={
    moves:[{q:'ما الذي تثبته العملة منفردة؟',hint:'أربعة أشياء يذكرها الكتاب.',model:'العصر التاريخي، والحدث السياسي، والحاكم، والحالة الاقتصادية من نوع المعدن.'},{q:'لماذا نصدق ختمها؟',hint:'السلطة العامة.',model:'لأن الختم من السلطة العامة يضمن الوزن ودرجة النقاء، فهي وثيقة رسمية لا نقش شخصي.'},{q:'ما حدود دلالتها؟',hint:'هل تعكس اقتصاد الناس أم الدولة؟',model:'تعكس اقتصاد الدولة والتجارة الرسمية أكثر من حياة الفقراء، الذين نعرفهم من الأوستراكا.'},{q:'كيف تقارنها بالبردية؟',hint:'راجع جدول أنواع المصادر.',model:'كلتاهما أولية ومعاصرة، لكن البردية أوسع في المحتوى، والعملة أدق في التأريخ الرسمي.'}]}
  ]
 };
+
+/* ===== الوحدة الثانية: محطات ٤–٩ (منقولة من كتاب الامتحان بصفحاتها) ===== */
+DATA.lessons.l4={unit:'u2',n:'الدرس الأول',title:'ملامح من تاريخ مصر القديمة (الفرعونية)',page:65,pages:'٦٥–٧٩',era:'anc',
+ goals:['خصائص العصور الفرعونية وأوجه الشبه والاختلاف بينها','أشهر ملوك كل عصر وأعمالهم'],
+ blocks:[
+  {t:'p',v:'قسم المؤرخ المصري القديم «مانيتون» تاريخ مصر الفرعوني إلى ٣٠ أسرة حاكمة، ثم قسمه المؤرخون إلى ثلاث دول تميزت بالقوة والازدهار، يفصل بين كل دولة وأخرى عصر ضعف واضمحلال، ويسبق هذه الدول عصر يُعرف بـ«العصر العتيق».'},
+  {t:'table',head:['العصر','من','إلى'],rows:[
+    ['العصر العتيق (الأسرتان ١، ٢)','٣٢٠٠ ق.م','٢٨٠٠ ق.م'],
+    ['عصر الدولة القديمة (الأسرات ٣–٦)','٢٨٠٠ ق.م','٢٤٢٠ ق.م'],
+    ['عصر الانتقال الأول (الأسرات ٧–١٠)','٢٤٢٠ ق.م','٢٠٦٥ ق.م'],
+    ['عصر الدولة الوسطى (الأسرتان ١١، ١٢)','٢٠٦٥ ق.م','١٧٧٥ ق.م'],
+    ['عصر الانتقال الثاني (الأسرات ١٣–١٧)','١٧٧٥ ق.م','١٥٧٠ ق.م'],
+    ['عصر الدولة الحديثة (الأسرات ١٨–٢٠)','١٥٧٠ ق.م','١٠٩٨ ق.م'],
+    ['العصر المتأخر (الأسرات ٢١–٣٠)','١٠٩٨ ق.م','٣٣١ ق.م']]},
+  {t:'h3',v:'العصر العتيق (٣٢٠٠–٢٨٠٠ ق.م)'},
+  {t:'p',v:'سلك ملوك العصر العتيق سياسة حكيمة للربط بين الصعيد والدلتا بعد اتحادهما، عن طريق المصاهرة وازدواج الألقاب، والاهتمام بالأعياد الدينية في أرجاء البلاد.'},
+  {t:'ul',v:['توحيد مصر تحت حكومة مركزية من أقدم الحكومات في التاريخ (حكومة الملك نعرمر «مينا»).','تأمين وحدة البلاد بين الدلتا والصعيد.','احتفاظ مصر باستقلالها الكامل وتوطيد الأمن بها.']},
+  {t:'p',v:'ومن أشهر ملوكه نعرمر (مينا)، مؤسس الأسرة الأولى: وحّد القطرين البحري والقبلي (الوحدة التاريخية) عام ٣٢٠٠ ق.م، وبنى مدينة منف (القلعة البيضاء).'},
+  {t:'h3',v:'عصر الدولة القديمة (٢٨٠٠–٢٤٢٠ ق.م) — عصر بناة الأهرام'},
+  {t:'ul',v:['وجود حكومة منظمة قوية البنيان.','كثرة الموارد وزيادة الثراء.','سيادة الأمن.','بناء ملوكها الأهرامات الضخمة، ولذلك سُمي «عصر بناة الأهرام».']},
+  {t:'p',v:'انتهى عصر الدولة القديمة بعد قيام أول ثورة اجتماعية شملت أرجاء مصر، وبدأ بعده عصر الانتقال الأول.'},
+  {t:'h3',v:'عصر الانتقال الأول (٢٤٢٠–٢٠٦٥ ق.م)'},
+  {t:'ul',v:['فقدان الملوك السيطرة على البلاد.','ازدياد نفوذ حكام الأقاليم فلم يدينوا بالولاء للملك وامتنعوا عن دفع الضرائب.','اضطراب الأمن وعدم الاستقرار وفساد القضاة وأهملت القوانين وزادت أعمال السلب والنهب.']},
+  {t:'h3',v:'عصر الدولة الوسطى (٢٠٦٥–١٧٧٥ ق.م) — عصر الرخاء الاقتصادي'},
+  {t:'p',v:'منتوحتب الثاني (من ملوك الأسرة الحادية عشرة): أعاد توحيد البلاد وجعل عاصمتها «طيبة»، وأخضع حكام الأقاليم، وأضعف نفوذ كبار الموظفين. وأمنمحات الأول (مؤسس الأسرة الثانية عشرة): نقل العاصمة من طيبة إلى «إثت تاوي» ليكون قريبًا من حدود الدلتا.'},
+  {t:'h3',v:'عصر الانتقال الثاني (١٧٧٥–١٥٧٠ ق.م)'},
+  {t:'ul',v:['ضعف البلاد وتمزقها.','طمع الأعداء فيها فاحترص على المحافظة على حدود الوطن والدفاع عنه.','التنازع بين الملوك والأمراء وازدياد الصراع والتنافس على السلطة بين حكام الأقاليم.']},
+  {t:'h3',v:'عصر الدولة الحديثة (١٥٧٠–١٠٩٨ ق.م)'},
+  {t:'ul',v:['حتشبسوت: قامت بنشاط تجاري واسع مع دول آسيا وأفريقيا، وأرسلت رحلات تجارية إلى بلاد بونت (الصومال حاليًا).','تحتمس الثالث: كوّن إمبراطورية مصرية واسعة، وقاد المصريين في معركة مجدو ضد حلفاء أمراء سوريا بقيادة أمير قادش.','إخناتون (أمنحوتب الرابع): قاد أول ثورة دينية ودعا لعبادة معبود واحد.']},
+  {t:'h3',v:'العصر المتأخر (١٠٩٨–٣٣١ ق.م)'},
+  {t:'ul',v:['عاشت مصر حالة من الضعف والتفكك.','خسرت مصر كل ممتلكاتها في الخارج.','سيطر الاحتلال الأجنبي.','كانت فيه فترة قصيرة سميت «عصر النهضة» حكمت فيها الأسرة السادسة والعشرون، وأشهر حكامها إبسماتيك الأول وابنه نخاو الثاني.']},
+  {t:'h3',v:'الخصائص المميزة للحضارة المصرية القديمة'},
+  {t:'ul',v:['الاستمرارية: يستدل عليها من التقسيم التاريخي لمصر الفرعونية إلى عصور قوة وضعف دون انقطاع.','الأصالة: استطاع المصري القديم استثمار كل ما هيأه الله له في إقامة حضارة عظيمة أبهرت العالم.','التواصل: أخذ بلاد العراق القديم عن مصر شكل الهرم المدرج في بناء معابدها دليلًا على التواصل الحضاري.']}
+ ]};
+
+DATA.lessons.l5={unit:'u2',n:'الدرس الثاني',title:'الحياة الاقتصادية',page:80,pages:'٨٠–٩٩',era:'anc',
+ goals:['الملامح الأساسية للحياة الاقتصادية عند المصري القديم','أسباب تنوع مجالاتها'],
+ blocks:[
+  {t:'p',v:'منح الله مصر عديدًا من المقومات الاقتصادية، وعُرفت منذ فجر التاريخ بأنها أرض الخيرات، لذلك تعددت بها مجالات الحياة الاقتصادية: الزراعة، والصناعة، والتجارة، والنقل، والتواصل مع أفريقيا.'},
+  {t:'p',v:'المقومات: نهر النيل (أهم المقومات والعامل الرئيس في قيام الزراعة)، والموقع المتميز الذي جعل مصر مركزًا حضاريًا، والأحجار والمعادن والسواحل البحرية.'},
+  {t:'h3',v:'الزراعة'},
+  {t:'ul',v:['عناصرها: المحاصيل الزراعية، والملكية الزراعية، ودور الدولة في التنمية الزراعية، وتربية الحيوان والصيد.','ساهمت الحكومة المركزية في تحقيق نهضة زراعية للبلاد (خاصة في عصر الدولة الوسطى) عن طريق: إقامة مشروعات للري، وإقامة السدود للحد من آثار الفيضانات ومن أمثلتها سد اللاهون، وزيادة مساحة الأرض الزراعية، والإشراف على مشروعات الري وعمليات الزراعة المختلفة من خلال إدارات مختصة.','بُني الصوامع لتخزين الحبوب وحفظها، والاستفادة منها وقت الأزمات، وهو ما يحقق الأمن الغذائي.','كان لمصر ثروة حيوانية كبيرة خاصة في الدلتا لتوافر المراعي الطبيعية بها.']},
+  {t:'h3',v:'الصناعة'},
+  {t:'ul',v:['كان الصانع المصري القديم غالبًا ما يورث صناعته عن أبيه وجده ويورثها لأبنائه، مما ساعد على إتقان الحرف وتطويرها من جيل إلى جيل.','وصلت كفاءة بعض الصناع إلى حد الإتقان، خاصة بعد أن عرفوا خصائص وأسرار المواد الخام.','الصناعات الخشبية: استورد المصري القديم الأخشاب الجيدة من الخارج لعدم توافرها في مصر، مثل خشب الأرز والأبنوس.']},
+  {t:'h3',v:'التجارة'},
+  {t:'p',v:'حرص ملوك مصر الفرعونية على إقامة علاقات تجارية مع البلاد المحيطة لتبادل السلع، خاصة مع الإقليم السوري وفينيقيا. ومن أشهر الرحلات التجارية إليها البعثة التي أرسلها الملك سنفرو إلى فينيقيا لاستيراد خشب الأرز في أسطول تجاري.'},
+  {t:'h3',v:'النقل'},
+  {t:'p',v:'تنوعت وسائل النقل بين النقل النهري بالمراكب التي تنقل البضائع في النيل، والنقل البحري بالسفن الكبيرة، والنقل البري.'},
+  {t:'h3',v:'التواصل الاقتصادي مع أفريقيا'},
+  {t:'ul',v:['كانت مصر تصدّر إليها الأقمشة والأسلحة والمسجّلات والحبوب والكتان والأواني الحجرية والفخارية.','وتستورد منها البخور والعطور ومواد التحنيط والزيوت وخشب الأبنوس والعاج والذهب.','تأثرت منتجات شمال السودان قديمًا ببعض الصناعات المصرية مثل صناعة الأقمشة.']},
+  {t:'h3',v:'أسباب تنوع مجالات الحياة الاقتصادية'},
+  {t:'p',v:'ترجع إلى وفرة وتنوع الموارد الاقتصادية التي وهبها الله لمصر، وفي مقدمتها نهر النيل الذي جعل من مصر مركزًا حضاريًا.'}
+ ]};
+
+DATA.lessons.l6={unit:'u2',n:'الدرس الثالث',title:'الحياة السياسية والإدارية',page:100,pages:'١٠٠–١١٧',era:'anc',
+ goals:['نظام الحكم والإدارة في مصر الفرعونية','الجيش والشرطة والقضاء'],
+ blocks:[
+  {t:'p',v:'كان المصري القديم يميل للسلم ولا يميل للحرب ولا يلجأ إليها إلا دفاعًا عن نفسه وبلاده، لأنه صاحب حضارة زراعية مستقرة.'},
+  {t:'h3',v:'الملك'},
+  {t:'p',v:'كان للملك هيبة كبيرة وسلطة مطلقة، ولكن هذه النظرة بدأت تتغير مع أواخر عصر الدولة القديمة نتيجة للظلم والاضطهاد.'},
+  {t:'h3',v:'الوزير ومجلس العشرة الكبار'},
+  {t:'ul',v:['ظهر منصب الوزير في عصر الدولة القديمة، وكان محصورًا في أسرة الملك لأنهم أهل الثقة، ثم أصبح من حق غيرهم ممن تتوافر فيهم الشروط.','تكوّن مجلس العشرة الكبار من أعضاء يختارهم الملك ويرأسه الوزير.']},
+  {t:'h3',v:'الجيش'},
+  {t:'p',v:'ظهرت بواكير (بدايات) جيش نظامي خاص في عهد الملك بيبي الأول، ولكن ظهر أول جيش نظامي بعد طرد الهكسوس.'},
+  {t:'h3',v:'الشرطة'},
+  {t:'p',v:'في عصر الدولة الحديثة ظهرت الشرطة ككيان مستقل عن الجيش، وكان لرجال الشرطة مكانتهم الخاصة بين أفراد الشعب.'},
+  {t:'h3',v:'معركة مجدو'},
+  {t:'ul',v:['أطرافها: الملك تحتمس الثالث ضد أمراء آسيا بزعامة أمير قادش بسوريا.','أسبابها: خروج أمراء آسيا على الحكم المصري.','نتيجتها: انتصار تحتمس الثالث وتوسيع الإمبراطورية المصرية.']},
+  {t:'h3',v:'مراحل وحدة البلاد'},
+  {t:'p',v:'مرت وحدة البلاد بعدة مراحل بدأت بإنشاء القرى والمدن ثم تكون الأقاليم، وصولًا إلى الدولة الموحدة، وكانت الجغرافيا (النيل والحدود الطبيعية) عاملًا حاسمًا في هذه الوحدة.'}
+ ]};
+
+DATA.lessons.l7={unit:'u2',n:'الدرس الرابع',title:'الحياة الاجتماعية',page:118,pages:'١١٨–١٣٢',era:'anc',
+ goals:['ملامح الحياة الاجتماعية في مصر القديمة','الأسرة والمرأة والمسكن والترفيه'],
+ blocks:[
+  {t:'p',v:'خلق الله الإنسان اجتماعيًا بطبعه يميل إلى التعارف والتعايش مع الآخرين، وهو ما يتضح من تطور حياة المصري القديم منذ أقدم العصور.'},
+  {t:'h3',v:'طبقات المجتمع'},
+  {t:'p',v:'تدرج المجتمع المصري القديم بين طبقة عليا (الملك والوزير وكبار الكهنة وقادة الجيش)، وطبقة وسطى (صغار الموظفين والتجار والحرفيين)، وطبقة دنيا (الفلاحون والعمال)، وكانت الدعامة الأساسية للنشاط الاقتصادي هي الطبقة العاملة المنتجة.'},
+  {t:'h3',v:'الأسرة وتربية الأبناء'},
+  {t:'p',v:'كان المصريون القدماء يعتزون كثيرًا بأبنائهم، وكان الأبناء يشاركون آباءهم في الأنشطة المختلفة ومنها الزراعة.'},
+  {t:'h3',v:'المرأة'},
+  {t:'ul',v:['مارست عمليات البيع والشراء في الأسواق.','اشتغلت في الصناعات مثل الأغذية والمنسوجات.','كان لها حق التملك والتصرف.']},
+  {t:'h3',v:'المسكن'},
+  {t:'p',v:'كانت مساكن الأغنياء كبيرة تتكون من عديد من الحجرات، وصالة واسعة لاستقبال الضيوف، ومخازن للغلال، وإسطبلات للحيوانات، وحديقة.'},
+  {t:'h3',v:'الترفيه والأعياد'},
+  {t:'ul',v:['نجح المصري القديم في الموازنة بين العمل الجاد وبين اللهو والترفيه.','تعددت الأعياد والاحتفالات، وظهرت معظمها مع العقائد الدينية.']},
+  {t:'h3',v:'العدالة الاجتماعية والقانون'},
+  {t:'p',v:'سعى الحكام إلى إصدار القوانين لتحقيق العدالة الاجتماعية، وكان من بينها معاقبة من يظلم الفلاحين، ومن قوانين حورمحب معاقبة موظفي الضرائب لما يقومون به من تلاعب.'}
+ ]};
+
+DATA.lessons.l8={unit:'u2',n:'الدرس الخامس',title:'الحياة الدينية',page:133,pages:'١٣٣–١٤٣',era:'anc',
+ goals:['الخصائص الرئيسة للديانة المصرية القديمة','أثر الدين في حياة المصريين'],
+ blocks:[
+  {t:'p',v:'تميز وطننا مصر منذ فجر التاريخ عن غيره من الشعوب بتدينه وتمسكه بالتعاليم الدينية، ووصف المؤرخون — أمثال هيرودوت — المصريين القدماء بذلك.'},
+  {t:'h3',v:'الخصائص الرئيسة للديانة المصرية القديمة'},
+  {t:'ul',v:['تعدد المعبودات.','الإيمان بالبعث والخلود.','الإيمان بالحساب بعد الموت.','الإيمان بوجود قوة خالقة.']},
+  {t:'h3',v:'الإيمان بالحساب بعد الموت'},
+  {t:'p',v:'اعتقد المصري القديم أنه سينتقل إلى عالم آخر بعد وفاته وسيُبعث فيه من جديد، حيث يقف أمام محكمة للحساب، ويُوزن قلبه في الميزان مقابل ريشة المعبودة ماعت، ومن هنا جاء الاهتمام بالأثاث الجنائزي.'},
+  {t:'h3',v:'ثورة إخناتون الدينية'},
+  {t:'p',v:'قاد إخناتون (أمنحوتب الرابع) أول ثورة دينية، ودعا لعبادة معبود واحد. ولم تدم دعوته، وانشغل بها عن السياسة والحرب، فتعرضت الإمبراطورية المصرية في سوريا للتفكك.'}
+ ]};
+
+DATA.lessons.l9={unit:'u2',n:'الدرس السادس',title:'الحياة الثقافية والفكرية',page:144,pages:'١٤٤–١٦٤',era:'anc',
+ goals:['أنواع الكتابة المصرية القديمة وتطورها','مراكز العلم والأدب والفن والعمارة'],
+ blocks:[
+  {t:'p',v:'وهب الله مصر إمكانات طبيعية ساعدت المصري القديم على تفجير طاقته الإبداعية في كافة المجالات الثقافية.'},
+  {t:'h3',v:'الكتابة المصرية القديمة'},
+  {t:'ul',v:['الهيروغليفية: الكتابة المقدسة التي استخدمت في النقوش الرسمية على المعابد والمقابر.','الهيراطيقية: كتابة الكهنة، وهي صورة مبسطة من الهيروغليفية.','الديموطيقية (الكتابة الشعبية): استخدام اللغة الدارجة (العامية) في الكتابة، وظهرت في العصر المتأخر.']},
+  {t:'h3',v:'مراكز العلم'},
+  {t:'p',v:'ظهرت في أواخر الدولة القديمة بعض المدارس المتخصصة في العلوم المختلفة كالطب والهندسة، ومدارس لتعليم الدين في المعابد.'},
+  {t:'h3',v:'الأدب'},
+  {t:'ul',v:['الأدب الديني: موضوعات المعبودات والبعث والخلود والحساب وأمور الآخرة، والأناشيد الدينية، والأساطير مثل قصة إيزيس وأوزوريس.','أدب الحكمة: آراء الأدباء في الوضع السياسي وأعمال الملك.','يعتبر الأدب انعكاسًا لمدى قوة واستقرار الدولة، حيث كان الملك تارة موضع مدح وتارة موضع نقد.']},
+  {t:'h3',v:'العلوم'},
+  {t:'ul',v:['الفلك: اشترك الفلك عند المصريين القدماء، وكان كهنة هليوبوليس أول من رصد الظواهر الفلكية.','الكيمياء والصناعات الكيميائية: استخدمها المصريون في صناعات متعددة مثل صلاة الزجاج.','الطب والهندسة: من أبرز العلوم التي نبغ فيها المصري القديم.']},
+  {t:'h3',v:'الفن والعمارة'},
+  {t:'ul',v:['تطورت مقابر المصريين عبر الزمن: حفرة في الرمال توضع فيها جثة الميت، ثم مصطبة، ثم هرم.','المعابد الجنائزية: تُبنى بأمر من الملك ويشترك في بنائها عدد كبير من الناس، ويُكرم المهندس المشرف على البناء.','الرسم والنقش: ظهر في عصر الدولة القديمة، وبلغ ذروته في عصر الدولة الحديثة، وكانت طيبة (مقر الحكم) مركزًا للإبداع الفني.']}
+ ]};
+
+/* ===== عصور مصر الفرعونية (جدول ص٦٦) ===== */
+DATA.pharaonic=[
+ {id:'p0',name:'العصر العتيق',from:-3200,to:-2800,label:'٣٢٠٠–٢٨٠٠ ق.م',fact:'توحيد القطرين على يد نعرمر (مينا) وبناء منف.'},
+ {id:'p1',name:'الدولة القديمة',from:-2800,to:-2420,label:'٢٨٠٠–٢٤٢٠ ق.م',fact:'عصر بناة الأهرام، وانتهى بأول ثورة اجتماعية.'},
+ {id:'p2',name:'الانتقال الأول',from:-2420,to:-2065,label:'٢٤٢٠–٢٠٦٥ ق.م',fact:'ضعف السلطة المركزية ونفوذ حكام الأقاليم.'},
+ {id:'p3',name:'الدولة الوسطى',from:-2065,to:-1775,label:'٢٠٦٥–١٧٧٥ ق.م',fact:'عصر الرخاء الاقتصادي، وعاصمتها طيبة ثم إثت تاوي.'},
+ {id:'p4',name:'الانتقال الثاني',from:-1775,to:-1570,label:'١٧٧٥–١٥٧٠ ق.م',fact:'ضعف البلاد وتمزقها وطمع الأعداء فيها.'},
+ {id:'p5',name:'الدولة الحديثة',from:-1570,to:-1098,label:'١٥٧٠–١٠٩٨ ق.م',fact:'إمبراطورية واسعة: حتشبسوت وتحتمس الثالث وإخناتون.'},
+ {id:'p6',name:'العصر المتأخر',from:-1098,to:-331,label:'١٠٩٨–٣٣١ ق.م',fact:'ضعف وتفكك، وفترة «عصر النهضة» في الأسرة ٢٦.'}
+];
+
+/* ===== أسئلة إضافية مبنية على نص الكتاب (موسومة بأنها مبنية) ===== */
+DATA.questions.push(
+ {id:'q7',lesson:'l4',page:66,skill:'تذكر',src:'derived',stem:'قسّم المؤرخ المصري القديم «مانيتون» تاريخ مصر الفرعوني إلى:',opts:['١٥ أسرة حاكمة.','٣٠ أسرة حاكمة.','٤٠ أسرة حاكمة.','١٠ أسر حاكمة.'],a:1,why:'نص الكتاب ص٦٦: قسم مانيتون تاريخ مصر الفرعوني إلى ٣٠ أسرة حاكمة، ثم قسمه المؤرخون إلى ثلاث دول قوية يفصل بينها عصر ضعف واضمحلال.'},
+ {id:'q8',lesson:'l4',page:66,skill:'فهم',src:'derived',stem:'سُمّي عصر الدولة القديمة «عصر بناة الأهرام» لأنه:',opts:['فيه ظهرت الكتابة الهيروغليفية.','بنى ملوكه الأهرامات الضخمة.','فيه طُرد الهكسوس.','فيه وُحّدت البلاد.'],a:1,why:'الكتاب ص٦٧: من أهم خصائص عصر الدولة القديمة بناء ملوكها الأهرامات الضخمة، ولذلك سُمي عصر بناة الأهرام.'},
+ {id:'q9',lesson:'l4',page:66,skill:'تحليل',src:'derived',stem:'أي مما يلي يمثل سببًا مباشرًا لضعف البلاد في عصر الانتقال الأول؟',opts:['ازدياد نفوذ حكام الأقاليم وامتناعهم عن دفع الضرائب.','بناء سد اللاهون.','تكوين إمبراطورية واسعة في آسيا.','نقل العاصمة إلى إثت تاوي.'],a:0,why:'الكتاب ص٦٧: من خصائص عصر الانتقال الأول ازدياد نفوذ حكام الأقاليم فلم يدينوا بالولاء للملك وامتنعوا عن دفع الضرائب، واضطرب الأمن وفسد القضاة وأهملت القوانين.'},
+ {id:'q10',lesson:'l4',page:66,skill:'تطبيق',src:'derived',stem:'«كوّن إمبراطورية مصرية واسعة وقاد المصريين في معركة مجدو» — صاحب العبارة هو:',opts:['منتوحتب الثاني.','أمنمحات الأول.','تحتمس الثالث.','إبسماتيك الأول.'],a:2,why:'الكتاب ص٦٧: تحتمس الثالث كوّن إمبراطورية مصرية واسعة، وقاد المصريين في معركة مجدو ضد حلفاء أمراء سوريا بقيادة أمير قادش.'},
+ {id:'q11',lesson:'l4',page:69,skill:'تقويم',src:'derived',stem:'أخذ بلاد العراق القديم شكل الهرم المدرج عن مصر يدل على تميز الحضارة المصرية بـ:',opts:['الاستمرارية.','الأصالة.','التواصل.','العزلة.'],a:2,why:'الكتاب ص٦٩: يمثل أخذ بلاد العراق القديم عن مصر شكل الهرم المدرج في بناء معابدها دليلًا على التواصل الحضاري.'},
+ {id:'q12',lesson:'l5',page:86,skill:'تحليل',src:'book',stem:'يرجع السبب وراء بناء المصريين القدماء للصوامع إلى رغبتهم في تحقيق:',opts:['التكامل الزراعي.','الأمن الغذائي.','زيادة الصادرات.','تطوير الصناعة.'],a:1,why:'سبب الإجابة في الكتاب ص٨٦: صنع المصري القديم الصوامع للحفاظ على الحبوب الغذائية والاستفادة منها وقت الأزمات، وهو ما يحقق الأمن الغذائي.'},
+ {id:'q13',lesson:'l5',page:81,skill:'فهم',src:'derived',stem:'استورد المصري القديم الأخشاب الجيدة من الخارج (مثل الأرز والأبنوس) لأن:',opts:['الأخشاب كانت محرمة عليه.','الأخشاب لم تكن متوافرة في مصر.','كان يفضل الصناعات المستوردة.','لم يكن يعرف النجارة.'],a:1,why:'الكتاب ص٨٠: استورد المصري القديم الأخشاب الجيدة من الخارج لعدم توافرها في مصر، مثل خشب الأرز والأبنوس.'},
+ {id:'q14',lesson:'l6',page:107,skill:'تذكر',src:'derived',stem:'ظهر أول جيش نظامي في مصر الفرعونية:',opts:['في عهد الملك بيبي الأول.','بعد طرد الهكسوس.','في عصر الدولة الوسطى.','في العصر المتأخر.'],a:1,why:'الكتاب ص١٠٧: ظهرت بواكير جيش نظامي خاص في عهد الملك بيبي الأول، ولكن ظهر أول جيش نظامي بعد طرد الهكسوس.'},
+ {id:'q15',lesson:'l6',page:105,skill:'فهم',src:'derived',stem:'ظهرت الشرطة ككيان مستقل عن الجيش في عصر:',opts:['الدولة القديمة.','الدولة الوسطى.','الدولة الحديثة.','العصر المتأخر.'],a:2,why:'الكتاب ص١٠٢: في عصر الدولة الحديثة ظهرت الشرطة ككيان مستقل عن الجيش، وكان لرجال الشرطة مكانتهم الخاصة بين أفراد الشعب.'},
+ {id:'q16',lesson:'l7',page:121,skill:'تطبيق',src:'derived',stem:'حق التملك والتصرف والاشتغال بالصناعات (الأغذية والمنسوجات) والبيع والشراء في الأسواق يثبت مكانة:',opts:['الفلاحين.','المرأة المصرية القديمة.','الجيش.','كبار الكهنة.'],a:1,why:'الكتاب ص١١٦–١١٧: مارست المرأة عمليات البيع والشراء في الأسواق، واشتغلت في الصناعات مثل الأغذية والمنسوجات، وكان لها حق التملك والتصرف.'},
+ {id:'q17',lesson:'l8',page:130,skill:'تحليل',src:'derived',stem:'انشغال إخناتون بدعوته الدينية وإهماله للسياسة والحرب أدى إلى:',opts:['تفكك الإمبراطورية المصرية في سوريا.','طرد الهكسوس من مصر.','توحيد القطرين.','بناء الأهرامات.'],a:0,why:'الكتاب ص١٣٠: لم تدم دعوة إخناتون، وانشغل بها عن السياسة والحرب فتعرضت الإمبراطورية المصرية في سوريا للتفكك.'},
+ {id:'q18',lesson:'l9',page:152,skill:'فهم',src:'book',stem:'أي من أدوات الكتابة الآتية ساعد على دعم الميزان التجاري لمصر الفرعونية في علاقاتها مع الدول المجاورة؟',opts:['الأحجار.','الصلصال.','ورق البردى.','الأخشاب.'],a:2,why:'سبب الإجابة في الكتاب ص١٥٢: انتقل استخدام ورق البردى من مصر إلى غرب آسيا وحوض البحر المتوسط وبعض مناطق أوروبا، مما يعني زيادة الصادرات.'},
+ {id:'q19',lesson:'l9',page:140,skill:'تذكر',src:'derived',stem:'الكتابة التي استخدمت اللغة الدارجة (العامية) وظهرت في العصر المتأخر هي:',opts:['الهيروغليفية.','الهيراطيقية.','الديموطيقية.','القبطية.'],a:2,why:'الكتاب ص١٤٠: الديموطيقية (الكتابة الشعبية) هي استخدام اللغة الدارجة (العامية) في الكتابة، وظهرت في العصر المتأخر.'}
+);
+
+/* ===== محطات آلة الزمن ===== */
+DATA.stops=[
+ {y:'٣٢٠٠ ق.م',scene:'s0',era:'العصر العتيق',fact:'نعرمر (مينا) يوحّد القطرين ويبني منف.',page:66},
+ {y:'٢٦٠٠ ق.م',scene:'s1',era:'الدولة القديمة',fact:'بناة الأهرام: حكومة قوية وثراء وأمن.',page:67},
+ {y:'٢٠٦٥ ق.م',scene:'s1',era:'الدولة الوسطى',fact:'منتوحتب الثاني يعيد توحيد البلاد وعاصمتها طيبة.',page:62},
+ {y:'١٥٧٠ ق.م',scene:'s2',era:'الدولة الحديثة',fact:'إمبراطورية واسعة، ومعركة مجدو.',page:67},
+ {y:'٤٧٦ م',scene:'s3',era:'العصور الوسطى',fact:'سقوط الإمبراطورية الرومانية الغربية وبداية عصور دينية.',page:6},
+ {y:'١٤٥٣ م',scene:'s3',era:'نهاية الوسطى',fact:'فتح القسطنطينية وسقوط الإمبراطورية الرومانية الشرقية.',page:6},
+ {y:'١٩١٤ م',scene:'s4',era:'التاريخ المعاصر',fact:'بداية الحرب العالمية الأولى وحركات التحرر.',page:6}
+];
+
 </script>
 <script>
-const LS='mihwar.v1';
-const S=Object.assign({answered:{},lab:{},last:null,seen:{}},JSON.parse(localStorage.getItem(LS)||'{}'));
+const LS='mihwar.v2';
+const S=Object.assign({ans:{},lab:{},stamp:{},stop:0},JSON.parse(localStorage.getItem(LS)||'{}'));
 const save=()=>localStorage.setItem(LS,JSON.stringify(S));
 const app=document.getElementById('app');
-const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const pct=(a,b)=>b?Math.round(a*100/b):0;
+const SCENE={'s0':'#c9a24a','s1':'#d8a94a','s2':'#3fb6a8','s3':'#8b7fd4','s4':'#d4705f'};
+const ERA={anc:'#d8a94a',mid:'#8b7fd4',mod:'#3fb6a8',con:'#d4705f'};
 
 function block(b){
  if(b.t==='h3')return `<h3>${b.v}</h3>`;
  if(b.t==='p')return `<p>${b.v}</p>`;
  if(b.t==='def')return `<div class="def"><b>تعريف</b>${b.v}</div>`;
- if(b.t==='quote')return `<blockquote>${b.v}${b.src?`<div class="src-line" style="border:0;padding:0;margin:8px 0 0">— ${b.src}</div>`:''}</blockquote>`;
+ if(b.t==='quote')return `<blockquote>${b.v}${b.src?`<div class="src-line" style="font-family:var(--f-body);font-size:.76rem;color:var(--mute);margin-top:8px">— ${b.src}</div>`:''}</blockquote>`;
  if(b.t==='ul')return `<ul>${b.v.map(x=>`<li>${x}</li>`).join('')}</ul>`;
  if(b.t==='table')return `<div style="overflow:auto"><table><thead><tr>${b.head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
  return '';
 }
-
-function lessonList(){
- return DATA.units.map(u=>`
-  <div class="card" style="margin-bottom:16px">
-   <span class="tag">${u.n} · ص ${u.page}</span>
-   <h3>${u.title}</h3>
-   <div class="grid g3" style="margin-top:12px">
-    ${u.lessons.map(id=>{const l=DATA.lessons[id];const done=S.seen[id];
-      return `<a class="card flat" href="#/lesson/${id}" style="text-decoration:none;color:inherit;border-color:${done?'var(--nile)':'var(--line)'}">
-       <div style="display:flex;justify-content:space-between;gap:8px;align-items:start">
-        <div><small class="muted">${l.n} · ص ${l.page}</small><h3 style="font-size:1rem;margin:2px 0 6px">${l.title}</h3></div>
-        ${done?'<span style="color:var(--ok);font-weight:700">✓</span>':''}
-       </div>
-       <small class="muted">${l.goals[0]}</small>
-      </a>`;}).join('')}
-   </div>
-   <p style="margin:12px 0 0"><small class="muted">بنك أسئلة الوحدة — ص ${u.bankPage}</small></p>
-  </div>`).join('');
+function qCard(q){
+ const st=S.ans[q.id];
+ const badge=q.src==='book'?'منقول من الكتاب':'مبني على نص الكتاب';
+ return `<div class="q" id="${q.id}">
+  <div class="meta"><i>${q.skill}</i><i>ص ${q.page}</i><i>${badge}</i>${st?`<i style="color:${st.ok?'var(--ok)':'var(--brick)'}">${st.ok?'صح':'تحتاج مراجعة'}</i>`:''}</div>
+  <div class="stem">${q.stem}</div>
+  <div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-q="${q.id}" data-i="${i}" ${st?'disabled':''}><b>${'أبجد'[i]}</b><span>${o}</span></button>`).join('')}</div>
+  <div class="exp ${st?'show':''}" id="ex-${q.id}"><b>سبب الإجابة:</b> ${q.why}</div></div>`;
 }
 
+/* ============ آلة الزمن ============ */
+function scenes(){
+ return `<div class="scene" aria-hidden="true">
+  <div class="sky" id="sky" style="background:linear-gradient(180deg,#0a0c10,#1a1510 55%,#2a1d10)"></div>
+  <svg viewBox="0 0 1440 420" preserveAspectRatio="none">
+   <g class="lvl on" id="lvl-s0">
+    <path d="M0 300 L180 250 L340 292 L520 236 L700 290 L900 240 L1120 296 L1440 250 L1440 420 L0 420Z" fill="#2a2116"/>
+    <path d="M0 360 L240 320 L460 366 L700 322 L980 368 L1220 326 L1440 360 L1440 420 L0 420Z" fill="#1a1510"/>
+   </g>
+   <g class="lvl" id="lvl-s1">
+    <path d="M0 420 L0 330 L120 330 L120 420Z" fill="#241c12"/>
+    <path d="M300 420 L420 210 L540 420Z" fill="#3a2c18"/><path d="M500 420 L640 160 L780 420Z" fill="#46351c"/>
+    <path d="M760 420 L880 240 L1000 420Z" fill="#3a2c18"/>
+    <rect x="1080" y="300" width="360" height="120" fill="#241c12"/>
+   </g>
+   <g class="lvl" id="lvl-s2">
+    <rect x="0" y="340" width="1440" height="80" fill="#14211f"/>
+    <path d="M120 340 L200 190 L280 340Z" fill="#1d3330"/><path d="M300 340 L400 150 L500 340Z" fill="#25423d"/>
+    <path d="M600 340 L700 200 L800 340Z" fill="#1d3330"/>
+    <rect x="900" y="250" width="40" height="90" fill="#2b4a44"/><rect x="960" y="230" width="40" height="110" fill="#2b4a44"/><rect x="1020" y="270" width="40" height="70" fill="#2b4a44"/>
+   </g>
+   <g class="lvl" id="lvl-s3">
+    <rect x="0" y="330" width="1440" height="90" fill="#161a24"/>
+    <path d="M200 330 L200 240 Q250 190 300 240 L300 330Z" fill="#222838"/>
+    <rect x="420" y="200" width="60" height="130" fill="#222838"/><circle cx="450" cy="190" r="34" fill="#222838"/>
+    <rect x="620" y="230" width="70" height="100" fill="#222838"/><path d="M620 230 L655 180 L690 230Z" fill="#222838"/>
+   </g>
+   <g class="lvl" id="lvl-s4">
+    <rect x="0" y="320" width="1440" height="100" fill="#1a1c22"/>
+    <rect x="140" y="180" width="90" height="140" fill="#262a33"/><rect x="260" y="230" width="70" height="90" fill="#262a33"/>
+    <rect x="380" y="140" width="110" height="180" fill="#2b303b"/><rect x="520" y="250" width="90" height="70" fill="#262a33"/>
+    <rect x="660" y="120" width="80" height="200" fill="#2b303b"/><rect x="780" y="210" width="120" height="110" fill="#262a33"/>
+    <rect x="940" y="160" width="90" height="160" fill="#2b303b"/><rect x="1080" y="240" width="160" height="80" fill="#262a33"/>
+   </g>
+  </svg>
+ </div>`;
+}
 function viewHome(){
- const total=DATA.questions.length, done=Object.keys(S.answered).length, ok=Object.values(S.answered).filter(x=>x.ok).length;
- return `
- <section class="hero">
-  <svg viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 200 L240 120 L360 170 L560 90 L760 175 L980 110 L1200 180 L1440 130 L1440 220 L0 220Z" fill="#0f0e0b" opacity=".55"/><path d="M0 215 L200 165 L420 205 L640 150 L880 205 L1120 160 L1440 200 L1440 220 L0 220Z" fill="#0b0a08" opacity=".7"/></svg>
+ const i=S.stop||0, st=DATA.stops[i];
+ return `<section class="machine">
+  ${scenes()}
   <div class="wrap">
-   <span class="eyebrow">◷ محرك تفكير تاريخي — مش بنك حفظ</span>
-   <h1>التاريخ مش تواريخ تحفظها.<br>التاريخ إنك <em>تقرأ مصدرًا</em> وتعرف مين كتبه وليه.</h1>
-   <p class="lede">منصة للصف الأول الثانوي مبنية على كتاب الامتحان ٢٠٢٧: خط زمن حي، وورشة تحلل فيها المصادر الأصلية بنفسك، ومحرك إتقان يتذكر أخطاءك ويرجعها لك في وقتها.</p>
-   <div class="hero-actions">
-    <a class="btn gold" href="#/lab">ابدأ من ورشة المؤرخ</a>
-    <a class="btn ghost" href="#/timeline">جرّب خط الزمن</a>
-    <a class="btn ghost" href="#/lesson/l1">اقرأ الدرس الأول</a>
+   <span class="tagline">◷ آلة زمن المنهج — اسحب المسطرة وشوف العصر بيتغير</span>
+   <div class="clock"><span class="yr mono" id="yr">${st.y}</span><span class="er" id="er">${st.era}</span><span class="ep">الكتاب ص ${st.page}</span></div>
+   <p class="lede" id="fact">${st.fact}</p>
+   <div class="ruler">
+    <input type="range" id="rng" min="0" max="${DATA.stops.length-1}" step="1" value="${i}" aria-label="مسطرة الزمن">
+    <div class="ticks">${DATA.stops.map((s,k)=>`<span style="${k===i?'color:var(--gold);font-weight:700':''}">${s.y}</span>`).join('')}</div>
    </div>
-   <div style="display:flex;gap:22px;margin-top:26px;flex-wrap:wrap;color:#cfc5ad;font-size:.88rem">
-    <span>${DATA.units.length} وحدات · ٩ دروس في المنهج</span><span>${total} سؤالًا بأجوبتها من الكتاب</span><span>${DATA.sources.length} مصادر أصلية للتحليل</span>
+   <div class="hero-actions">
+    <a class="btn" href="#/station/l4">ابدأ من أول محطة في الوحدة الثانية</a>
+    <a class="btn ghost" href="#/journey">خريطة الرحلة (٩ محطات)</a>
+    <a class="btn ghost" href="#/lab">ورشة المؤرخ</a>
    </div>
   </div>
  </section>
- <section class="section"><div class="wrap">
-  <span class="kicker">الفكرة</span>
-  <h2>إيه اللي مختلف هنا؟</h2>
-  <div class="grid g3" style="margin-top:18px">
-   <div class="card"><span class="tag">١</span><h3>ورشة المؤرخ</h3><p>بتاخد مصدرًا أصليًا (حجر بالرمو، بردية إيبرس، عملة) وتجاوب أربع خطوات: مين كتبه؟ ليه؟ إيه اللي يقوله؟ وإيه اللي يهمله؟ بعدها تشوف نموذج إجابة مبني على نص الكتاب. دي المهارة اللي الأسئلة الجديدة بتقيسها، ومحدش بيدرّبها.</p></div>
-   <div class="card"><span class="tag">٢</span><h3>خط زمن حي</h3><p>أربعة عصور بتواريخها من جدول الكتاب ص٦، واضغط على أي عصر تشوف ملامحه وأحداثه الجانبية. مش صورة في الكتاب، ده مقياس بتتحرك عليه.</p></div>
-   <div class="card"><span class="tag">٣</span><h3>محرك إتقان</h3><p>كل سؤال مربوط بدرس ومهارة (تذكر، فهم، تطبيق، تحليل، تقويم). لما تغلط، السؤال يرجع لك في مراجعة لاحقة، وشريط إتقان الدرس بيتحرك من إجاباتك الحقيقية مش من عدد الصفحات اللي فتحتها.</p></div>
+ <section class="sec"><div class="wrap">
+  <span class="kick">الفكرة</span><h2>ليه المنصة دي مختلفة؟</h2>
+  <div class="grid g3" style="margin-top:16px">
+   <div class="card"><span class="pill">١</span><h3>الزمن أداة، مش صورة</h3><p>مسطرة فوق بتتنقل بين العصور، واللوحة بتتغير معاها. بدل ما تقرا «الدولة القديمة ٢٨٠٠–٢٤٢٠ ق.م» وتحفظها، بتشوف موقعها وسط سبع عصور فرعونية وأربع عصور عالمية.</p></div>
+   <div class="card"><span class="pill">٢</span><h3>المختبر: بتحكم على الأدلة</h3><p>مصدر أصلي + أدلة مرشحة، وبتختار اللي المصدر بيثبته فعلًا. ده اللي بيقيسه السؤال الجديد في الامتحان: «استنتج من مضمون النص».</p></div>
+   <div class="card"><span class="pill">٣</span><h3>مفيش إجابة مخمنة</h3><p>كل سؤال مكتوب جنبه «منقول من الكتاب» أو «مبني على نص الكتاب» بصفحته، وسبب الإجابة من نص الكتاب نفسه.</p></div>
   </div>
-  <div class="card" style="margin-top:16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap">
-   <div class="ring" style="--p:${pct(ok,total)}"><span>${pct(ok,total)}%</span></div>
-   <div style="flex:1;min-width:200px"><b style="font-family:var(--f-head)">تقدُّمك</b><div class="bar" style="margin-top:8px"><i style="width:${pct(ok,total)}%"></i></div><small class="muted">${ok} إجابة صحيحة من ${total} · ${done} سؤالًا جرّبته</small></div>
-   <a class="btn sm" href="#/dash">لوحة التقدم</a>
-  </div>
- </div></section>
- <section class="section" style="background:var(--surface-2);border-block:1px solid var(--line)"><div class="wrap">
-  <span class="kicker">المنهج</span><h2>خريطة المنهج</h2>${lessonList()}
-  <p class="muted" style="font-size:.85rem">الوحدتان من صفحة المحتويات في الكتاب (ص٦ وص٦٤). الدروس ٤–٩ لسه بتتنقل من الكتاب؛ المفتوح للقراءة الآن هو الوحدة الأولى كاملة.</p>
  </div></section>`;
 }
 
-function viewTimeline(){
- const active=S.last||'anc';
- return `<section class="section"><div class="wrap">
-  <span class="kicker">خط الزمن</span><h2>العصور التاريخية على مقياس واحد</h2>
-  <p class="muted">الجدول من الكتاب ص٦: بدأت العصور التاريخية باختراع الكتابة، وقسمها المؤرخون إلى أربعة. اضغط أي عصر.</p>
-  <div class="tl" style="margin-top:18px">
-   <div class="tl-head"><b>مقياس الزمن</b><span class="muted" style="font-size:.82rem">من أواخر الألف الرابعة ق.م إلى الآن</span>
-    <div class="tl-zoom"><button data-era="pre">ما قبل التاريخ</button><button data-era="con">اقفز للمعاصر</button></div></div>
-   <div class="tl-track">
-    <div class="tl-lane">${DATA.eras.map(e=>`<button class="tl-seg" data-era="${e.id}" data-active="${e.id===active}" style="flex:${e.w} 1 0;background:${e.id===active?e.color+'22':'transparent'}"><span style="font-weight:700;font-size:.8rem;color:${e.color}">${e.name}</span>${e.from}<br>${e.to}</button>`).join('')}</div>
-    <div class="tl-world">${DATA.eras.map(e=>`<div class="tl-seg" style="flex:${e.w} 1 0">${e.world}</div>`).join('')}</div>
-    <div class="tl-scale"><span>أواخر الألف الرابعة ق.م</span><span>٤٧٦م</span><span>١٤٥٣م</span><span>١٩١٤م</span><span>الآن</span></div>
-   </div>
-   <div class="tl-detail" id="tl-detail">${eraDetail(active)}</div>
-  </div>
-  <p class="muted" style="font-size:.82rem;margin-top:12px">تنبيه منهجي: التواريخ الميلادية تعد تنازليًا قبل الميلاد، فكلما كان الرقم أكبر كانت السنة أقدم (الكتاب ص٥).</p>
+/* ============ الرحلة ============ */
+function journey(){
+ return `<section class="sec"><div class="wrap">
+  <span class="kick">الرحلة</span><h2>٩ محطات من ص٧ إلى ص١٦٤</h2>
+  <p class="muted">الوحدة الأولى مدخل نظري، والوحدة الثانية حضارة مصر القديمة. المحطة المفتوحة بالكامل بتظهر بعلامة، والتقدم بيتحسب من إجاباتك.</p>
+  ${DATA.units.map(u=>`
+   <div class="card" style="margin:18px 0"><span class="pill">${u.n} · ص ${u.page}</span><h3 style="margin:6px 0 14px">${u.title}</h3>
+    <div class="path">${u.lessons.map(id=>{const l=DATA.lessons[id];const qs=DATA.questions.filter(q=>q.lesson===id);
+      const ok=qs.filter(q=>S.ans[q.id]&&S.ans[q.id].ok).length;
+      return `<div class="stop ${ok===qs.length&&qs.length?'done':''}"><a href="#/station/${id}">
+        <div class="hd"><b>${l.n}: ${l.title}</b><small>ص ${l.page}</small><span class="pill" style="margin-inline-start:auto">${qs.length} سؤالًا</span></div>
+        <div class="bar"><i style="width:${pct(ok,qs.length||1)}%"></i></div>
+       </a></div>`}).join('')}</div>
+   </div>`).join('')}
  </div></section>`;
 }
-function eraDetail(id){
- const e=DATA.eras.find(x=>x.id===id)||DATA.eras[1];
- return `<h3>${e.name}</h3><div class="muted" style="font-size:.86rem">من ${e.from} إلى ${e.to}</div>
- <ul class="facts">${e.facts.map(f=>`<li>${f}</li>`).join('')}</ul>
- <span class="src">المصدر: الكتاب ص ${e.page}</span>`;
-}
 
-function viewLessons(){return `<section class="section"><div class="wrap"><span class="kicker">الدروس</span><h2>خريطة المنهج</h2>${lessonList()}</div></section>`;}
-
-function viewLesson(id){
- const l=DATA.lessons[id]; if(!l)return viewLessons();
- S.seen[id]=true;save();
+/* ============ المحطة ============ */
+function station(id){
+ const l=DATA.lessons[id]||DATA.lessons.l4;
+ document.documentElement.style.setProperty('--era',ERA[l.era]||'#d8a94a');
  const qs=DATA.questions.filter(q=>q.lesson===id);
- return `<section class="section"><div class="wrap">
-  <p style="margin:0 0 8px"><a href="#/lessons">← كل الدروس</a></p>
-  <div class="lesson-grid">
-   <aside class="toc"><b>داخل الدرس</b>
-    ${l.blocks.filter(b=>b.t==='h3').map((b,i)=>`<a href="#sec${i}" data-jump="sec${i}">${b.v}</a>`).join('')}
-    <a href="#quiz-${id}" data-jump="quiz-${id}">أسئلة الدرس (${qs.length})</a>
+ const heads=l.blocks.filter(b=>b.t==='h3');
+ const ph=l.era==='anc';
+ return `<section class="sec"><div class="wrap">
+  <p style="margin:0 0 10px"><a href="#/journey">← كل المحطات</a></p>
+  <div class="stgrid">
+   <aside class="side">
+    <div class="card"><b>فين إحنا في الزمن؟</b>
+     <div class="miniruler">${ph?DATA.pharaonic.map((p,k)=>`<i style="inset-inline-start:${k*14.28}%;width:14.28%;background:${p.name===l.title?'var(--era)':'rgba(255,255,255,.25)'}"></i>`).join(''):DATA.eras.map((e,k)=>`<i style="inset-inline-start:${k*20}%;width:20%;background:rgba(255,255,255,.25)"></i>`).join('')}</div>
+     <small class="muted">${ph?'من العصر العتيق ٣٢٠٠ ق.م إلى العصر المتأخر ٣٣١ ق.م':'من ما قبل التاريخ إلى الآن'}</small>
+    </div>
+    <div class="card"><b>جوه المحطة</b>
+     ${heads.map((h,k)=>`<a href="#s${k}">${h.v}</a>`).join('')}
+     <a href="#qs">أسئلة المحطة (${qs.length})</a>
+     <a href="#/lab">مختبر المصادر</a>
+    </div>
+    <div class="card"><b>اسمع المحطة</b>
+     <button class="btn sm teal" id="speak" style="width:100%">▶ اقرا لي الدرس</button>
+     <small class="muted" style="display:block;margin-top:6px">بيستخدم صوت الجهاز العربي</small>
+    </div>
    </aside>
    <div>
-    <div class="card" style="margin-bottom:14px">
-     <span class="tag">${l.n} · ص ${l.page}–${l.pages.split('–')[1]}</span>
-     <h1 style="margin:0 0 8px;font-size:clamp(1.4rem,1.1rem+1vw,2rem)">${l.title}</h1>
-     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${l.goals.map(g=>`<span style="font-size:.78rem;background:var(--nile-soft);color:var(--nile-2);border-radius:var(--pill);padding:3px 10px">${g}</span>`).join('')}</div>
+    <div class="dossier">
+     <div class="head">
+      <span class="pill">${l.n} · ص ${l.page}–${l.pages.split('–')[1]}</span>
+      <h1 style="margin:8px 0 6px">${l.title}</h1>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">${l.goals.map(g=>`<span class="pill" style="background:var(--teal-soft);color:var(--teal)">${g}</span>`).join('')}</div>
+     </div>
+     <div class="body" id="lessonBody">
+      <p style="font-family:var(--f-body);font-size:.8rem;color:var(--mute);border-inline-start:3px solid var(--era);padding-inline-start:10px">المحتوى منقول من ${SRC} — ${l.n}، ص ${l.pages}.</p>
+      ${l.blocks.map((b,k)=>{const n=l.blocks.slice(0,k).filter(x=>x.t==='h3').length;return b.t==='h3'?`<div id="s${n}">${block(b)}</div>`:block(b)}).join('')}
+     </div>
     </div>
-    <article class="reader">
-     <p class="src-line">المحتوى منقول من ${SRC} — ${l.n}، ص ${l.pages}. الأرقام والتواريخ مُتحقَّق منها من صفحات الكتاب.</p>
-     ${l.blocks.map((b,i)=>{const head=l.blocks.slice(0,i).filter(x=>x.t==='h3').length;return b.t==='h3'?`<div id="sec${head-1}">${block(b)}</div>`:block(b);}).join('')}
-    </article>
-    <div id="quiz-${id}" style="margin-top:22px">
-     <h2>أسئلة الدرس</h2>
-     ${qs.length?qs.map(q=>qCard(q)).join(''):'<p class="muted">أسئلة هذا الدرس بتتنقل من بنك الكتاب (ص ٥٤ وما بعدها) — قيد الإدراج.</p>'}
-    </div>
+    <div id="qs" style="margin-top:22px"><h2>أسئلة المحطة</h2>${qs.length?qs.map(qCard).join(''):'<p class="muted">قيد الإدراج.</p>'}</div>
    </div>
   </div>
  </div></section>`;
 }
 
-function qCard(q){
- const st=S.answered[q.id];
- return `<div class="q" id="${q.id}">
-  <div class="qmeta"><i>${q.skill}</i><i>ص ${q.page}</i>${st?`<i style="color:${st.ok?'var(--ok)':'var(--brick)'}">${st.ok?'أجبتها صح':'تحتاج مراجعة'}</i>`:''}</div>
-  <div class="stem">${q.stem}</div>
-  <div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-q="${q.id}" data-i="${i}" ${st?'disabled':''}><b>${'أبجد'[i]}</b><span>${o}</span></button>`).join('')}</div>
-  <div class="explain ${st?'show':''}" id="ex-${q.id}"><b>سبب الإجابة (من الكتاب):</b> ${q.why}</div>
- </div>`;
-}
-
-function viewQuiz(){
- const skills=[...new Set(DATA.questions.map(q=>q.skill))];
- return `<section class="section"><div class="wrap">
-  <span class="kicker">بنك الأسئلة</span><h2>${DATA.questions.length} سؤالًا بأجوبتها وأسبابها</h2>
-  <p class="muted">كل سؤال منقول من الكتاب بصفحته، والإجابة مع سببها كما ورد في الكتاب — مفيش سؤال بإجابة مخمنة.</p>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0">
-   <button class="btn sm" data-filter="all">الكل</button>
-   ${skills.map(s=>`<button class="btn sm ghost" style="color:var(--ink);border-color:var(--line-2)" data-filter="${s}">${s}</button>`).join('')}
-  </div>
-  <div id="qlist">${DATA.questions.map(q=>qCard(q)).join('')}</div>
- </div></section>`;
-}
-
-function viewLab(){
- return `<section class="section"><div class="wrap">
-  <span class="kicker">ورشة المؤرخ</span><h2>اقرا المصدر قبل ما تحفظ النتيجة</h2>
-  <p class="muted">لكل مصدر أربع خطوات. اكتب إجابتك الأول، وبعدها افتح نموذج الإجابة المبني على نص الكتاب وقارن.</p>
-  ${DATA.sources.map(s=>`
-   <div class="ws" style="margin:22px 0;align-items:start">
-    <div class="source-card"><span class="kind">${s.kind}</span><h3 style="margin:0 0 8px">${s.title}</h3><p style="margin:0">${s.text}</p><span class="src">الكتاب ص ${s.page}</span></div>
-    <div class="moves">
-     ${s.moves.map((m,i)=>`<div class="move"><label>${i+1}. ${m.q}</label><textarea data-lab="${s.id}-${i}" placeholder="اكتب إجابتك…">${S.lab[`${s.id}-${i}`]||''}</textarea><div class="hint">${m.hint}</div><div class="explain" id="m-${s.id}-${i}"><b>نموذج الإجابة:</b> ${m.model}</div><button class="btn sm ghost" style="color:var(--ink);border-color:var(--line-2);margin-top:8px" data-model="m-${s.id}-${i}">قارن بنموذج الإجابة</button></div>`).join('')}
+/* ============ المختبر ============ */
+const CHIPS={
+ s1:[['يحمل أسماء من حكموا مصر منذ ما قبل الأسرات',1],['ذكر أحداثًا مثل الحروب وإقامة المعابد',1],['استُخدم مع قوائم الكرنك وأبيدوس وسقارة في ترتيب الملوك',1],['كُتب بعد ألفي سنة من الأحداث',0],['يصف حياة الفلاح اليومية بالتفصيل',0],['نُقش على ورق بردي',0]],
+ s2:[['أقدم مخطوطة علمية محفوظة',1],['تتناول أمراض الباطنة والعيون والجلد',1],['تتضمن مصطلحات تشريح وعلاج',1],['منقوشة على الحجر',0],['تتحدث عن معركة مجدو',0],['كُتبت في العصور الحديثة',0]],
+ s3:[['تحمل ختم السلطة العامة لضمان الوزن والنقاء',1],['تحدد الحالة الاقتصادية من نوع المعدن',1],['تحدد الملوك من الصور والكتابات',1],['تحدد أسماء جميع حكام الأسرات',0],['مصنوعة من ورق البردي',0],['أول من سكها كان المصريون القدماء',0]]
+};
+function lab(){
+ return `<section class="sec"><div class="wrap">
+  <span class="kick">المختبر</span><h2>اختار الأدلة اللي المصدر بيثبتها</h2>
+  <p class="muted">دي المهارة اللي بيقيسها السؤال الجديد: «استنتج من مضمون النص». اقرا المصدر، علّم على الأدلة الصحيحة بس، وبعدها شوف الحكم.</p>
+  ${DATA.sources.map((s,si)=>`
+   <div class="mission">
+    <div class="evidence"><span class="pill" style="background:var(--brick-soft);color:var(--brick)">${s.kind}</span>
+     <h3 style="margin:8px 0 6px">${s.title}</h3><p style="margin:0">${s.text}</p><span class="src">الكتاب ص ${s.page}</span></div>
+    <div>
+     <div class="chips">${CHIPS[s.id].map((c,k)=>`<button class="chip" data-chip="${s.id}:${k}" aria-pressed="${S.lab[s.id+':'+k]?'true':'false'}">${c[0]}</button>`).join('')}</div>
+     <button class="btn sm" data-verdict="${s.id}">أصدر حكمك</button>
+     <div class="exp" id="v-${s.id}"></div>
+     <div style="margin-top:14px">${s.moves.map((m,k)=>`<div class="move" style="margin-bottom:8px"><label>${k+1}. ${m.q}</label><textarea data-lab="${s.id}-${k}" placeholder="اكتب إجابتك…">${S.lab[s.id+'-'+k]||''}</textarea><div class="hint">${m.hint}</div><div class="exp" id="m-${s.id}-${k}"><b>نموذج الإجابة:</b> ${m.model}</div><button class="btn sm ghost" data-model="m-${s.id}-${k}" style="margin-top:6px">قارن</button></div>`).join('')}</div>
     </div>
    </div>`).join('')}
  </div></section>`;
 }
 
-function viewDash(){
- const total=DATA.questions.length;
- const byLesson=Object.keys(DATA.lessons).map(id=>{
-  const qs=DATA.questions.filter(q=>q.lesson===id);
-  const ok=qs.filter(q=>S.answered[q.id]&&S.answered[q.id].ok).length;
-  return {id,l:DATA.lessons[id],n:qs.length,ok};
- });
- const wrong=DATA.questions.filter(q=>S.answered[q.id]&&!S.answered[q.id].ok);
- return `<section class="section"><div class="wrap">
-  <span class="kicker">تقدُّمي</span><h2>لوحة الإتقان</h2>
-  <div class="card" style="margin-top:16px">
-   ${byLesson.map(b=>`<div class="stat"><div class="ring" style="--p:${pct(b.ok,b.n||1)}"><span>${pct(b.ok,b.n||1)}%</span></div><div class="txt"><b>${b.l.title}</b><small>${b.ok} من ${b.n} سؤالًا</small><div class="bar" style="margin-top:6px"><i style="width:${pct(b.ok,b.n||1)}%"></i></div></div></div>`).join('')}
+/* ============ البنك ============ */
+function bank(){
+ const skills=[...new Set(DATA.questions.map(q=>q.skill))];
+ return `<section class="sec"><div class="wrap">
+  <span class="kick">البنك</span><h2>${DATA.questions.length} سؤالًا بسباب إجاباتها</h2>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0">
+   <button class="btn sm" data-filter="all">الكل</button>
+   ${skills.map(s=>`<button class="btn sm ghost" data-filter="${s}">${s}</button>`).join('')}
   </div>
+  <div id="qlist">${DATA.questions.map(qCard).join('')}</div>
+ </div></section>`;
+}
+
+/* ============ سجلي ============ */
+function me(){
+ const total=DATA.questions.length, ok=Object.values(S.ans).filter(x=>x.ok).length;
+ const rows=Object.keys(DATA.lessons).map(id=>{const l=DATA.lessons[id];const qs=DATA.questions.filter(q=>q.lesson===id);
+  const o=qs.filter(q=>S.ans[q.id]&&S.ans[q.id].ok).length;return {l,n:qs.length,o}});
+ const wrong=DATA.questions.filter(q=>S.ans[q.id]&&!S.ans[q.id].ok);
+ return `<section class="sec"><div class="wrap">
+  <span class="kick">سجلي</span><h2>إتقانك محطة بمحطة</h2>
   <div class="card" style="margin-top:16px">
-   <h3>مراجعة الأخطاء (${wrong.length})</h3>
-   ${wrong.length?wrong.map(q=>`<p style="margin:0 0 8px"><a href="#/lesson/${q.lesson}">${q.stem.slice(0,70)}…</a> <small class="muted">ص ${q.page}</small></p>`).join(''):'<p class="muted">مفيش أخطاء مسجلة لسه. ابدأ بأسئلة الدرس الأول.</p>'}
+   ${rows.map(r=>`<div class="stat"><div class="ring" style="--p:${pct(r.o,r.n||1)}"><span>${pct(r.o,r.n||1)}%</span></div>
+    <div style="flex:1;min-width:0"><b style="font-family:var(--f-head)">${r.l.title}</b><div class="bar" style="margin-top:6px"><i style="width:${pct(r.o,r.n||1)}%"></i></div><small class="muted">${r.o} من ${r.n}</small></div></div>`).join('')}
   </div>
-  <div class="card" style="margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
-   <div style="flex:1;min-width:220px"><b>إجمالي</b><div class="bar" style="margin-top:6px"><i style="width:${pct(Object.values(S.answered).filter(x=>x.ok).length,total)}%"></i></div></div>
-   <button class="btn sm ghost" style="color:var(--ink);border-color:var(--line-2)" id="reset">إعادة ضبط تقدمي</button>
+  <div class="card" style="margin-top:14px"><h3>مراجعة الأخطاء (${wrong.length})</h3>
+   ${wrong.length?wrong.map(q=>`<p style="margin:0 0 8px"><a href="#/station/${q.lesson}">${q.stem.slice(0,70)}…</a> <small class="muted">ص ${q.page}</small></p>`).join(''):'<p class="muted">لسه مفيش أخطاء مسجلة.</p>'}
+  </div>
+  <div class="card" style="margin-top:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+   <div style="flex:1;min-width:200px"><b>الإجمالي</b><div class="bar" style="margin-top:6px"><i style="width:${pct(ok,total)}%"></i></div><small class="muted">${ok} صح من ${total}</small></div>
+   <button class="btn sm ghost" id="reset">إعادة ضبط</button>
   </div>
  </div></section>`;
 }
 
-const routes={home:viewHome,timeline:viewTimeline,lessons:viewLessons,lab:viewLab,quiz:viewQuiz,dash:viewDash};
+/* ============ router ============ */
 function render(){
  const h=location.hash.replace(/^#\/?/,'')||'home';
- const parts=h.split('/');
+ const p=h.split('/');
  let html='';
- if(parts[0]==='lesson')html=viewLesson(parts[1]||'l1');
- else html=(routes[parts[0]]||viewHome)();
+ if(p[0]==='station')html=station(p[1]);
+ else if(p[0]==='journey')html=journey();
+ else if(p[0]==='lab')html=lab();
+ else if(p[0]==='bank')html=bank();
+ else if(p[0]==='me')html=me();
+ else html=viewHome();
  app.innerHTML=html;
- document.querySelectorAll('.nav button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.go===parts[0]||(parts[0]==='lesson'&&b.dataset.go==='lessons'))));
- const t=DATA.questions.length,ok=Object.values(S.answered).filter(x=>x.ok).length;
- document.getElementById('rail').style.width=pct(ok,t)+'%';
- window.scrollTo({top:0,behavior:'instant'});
+ document.querySelectorAll('.nav button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.go===p[0]||(p[0]==='station'&&b.dataset.go==='journey'))));
+ const ok=Object.values(S.ans).filter(x=>x.ok).length;
+ document.getElementById('rail').style.width=pct(ok,DATA.questions.length)+'%';
+ if(document.getElementById('rng'))setStop(S.stop||0);
+ if(p[0]!=='station')document.documentElement.style.setProperty('--era','#d8a94a');
+ window.scrollTo({top:0});
+}
+function setStop(i){
+ const st=DATA.stops[i];if(!st)return;
+ S.stop=i;save();
+ const yr=document.getElementById('yr'),er=document.getElementById('er'),fa=document.getElementById('fact'),sky=document.getElementById('sky');
+ if(yr)yr.textContent=st.y; if(er)er.textContent=st.era; if(fa)fa.textContent=st.fact;
+ document.querySelectorAll('.scene .lvl').forEach(g=>g.classList.toggle('on',g.id==='lvl-'+st.scene));
+ if(sky)sky.style.background=st.scene==='s4'?'linear-gradient(180deg,#0a0c10,#1b1524 55%,#2a1d10)':st.scene==='s3'?'linear-gradient(180deg,#0a0c10,#161a24 55%,#241a22)':st.scene==='s2'?'linear-gradient(180deg,#0a0c10,#12211f 55%,#2a1d10)':'linear-gradient(180deg,#0a0c10,#1a1510 55%,#2a1d10)';
+ document.documentElement.style.setProperty('--era',SCENE[st.scene]||'#d8a94a');
+ document.querySelectorAll('.ticks span').forEach((s,k)=>s.style.cssText=k===i?'color:var(--gold);font-weight:700':'');
 }
 
-app.addEventListener('click',e=>{
- const era=e.target.closest('[data-era]');
- if(era){S.last=era.dataset.era;save();const d=document.getElementById('tl-detail');if(d){d.innerHTML=eraDetail(S.last);document.querySelectorAll('.tl-seg[data-era]').forEach(x=>x.dataset.active=String(x.dataset.era===S.last));}return;}
- const opt=e.target.closest('.opt[data-q]');
- if(opt){const q=DATA.questions.find(x=>x.id===opt.dataset.q);const i=+opt.dataset.i;
-  if(S.answered[q.id])return;
-  S.answered[q.id]={ok:i===q.a,tries:1,at:Date.now()};save();
-  document.querySelectorAll(`.opt[data-q="${q.id}"]`).forEach(b=>{const bi=+b.dataset.i;b.disabled=true;if(bi===q.a)b.dataset.state='right';else if(bi===i)b.dataset.state='wrong';});
-  document.getElementById('ex-'+q.id).classList.add('show');return;}
- const model=e.target.closest('[data-model]');
- if(model){document.getElementById(model.dataset.model).classList.add('show');return;}
- const flt=e.target.closest('[data-filter]');
- if(flt){const f=flt.dataset.filter;const list=document.getElementById('qlist');if(list)list.innerHTML=DATA.questions.filter(q=>f==='all'||q.skill===f).map(q=>qCard(q)).join('');return;}
- if(e.target.id==='reset'){localStorage.removeItem(LS);location.reload();return;}
- const jump=e.target.closest('[data-jump]');
- if(jump){e.preventDefault();document.getElementById(jump.dataset.jump)?.scrollIntoView({behavior:'smooth'});return;}
+app.addEventListener('input',e=>{
+ if(e.target.id==='rng'){setStop(+e.target.value);return}
+ const t=e.target.closest('textarea[data-lab]');if(t){S.lab[t.dataset.lab]=t.value;save()}
 });
-app.addEventListener('input',e=>{const t=e.target.closest('textarea[data-lab]');if(t){S.lab[t.dataset.lab]=t.value;save();}});
-
-document.getElementById('btn-theme').onclick=e=>{const b=document.body;const night=b.dataset.theme==='night';b.dataset.theme=night?'day':'night';e.currentTarget.setAttribute('aria-pressed',String(!night));e.currentTarget.textContent=night?'☾':'☀';};
-document.getElementById('btn-font').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')==='true';document.documentElement.style.fontSize=on?'':'18.5px';e.currentTarget.setAttribute('aria-pressed',String(!on));};
+app.addEventListener('click',e=>{
+ const opt=e.target.closest('.opt[data-q]');
+ if(opt){const q=DATA.questions.find(x=>x.id===opt.dataset.q),i=+opt.dataset.i;if(S.ans[q.id])return;
+  S.ans[q.id]={ok:i===q.a,at:Date.now()};save();
+  document.querySelectorAll(`.opt[data-q="${q.id}"]`).forEach(b=>{const bi=+b.dataset.i;b.disabled=true;if(bi===q.a)b.dataset.state='right';else if(bi===i)b.dataset.state='wrong'});
+  document.getElementById('ex-'+q.id).classList.add('show');return}
+ const chip=e.target.closest('[data-chip]');
+ if(chip){const k=chip.dataset.chip;S.lab[k]=!S.lab[k];save();chip.setAttribute('aria-pressed',String(!!S.lab[k]));return}
+ const v=e.target.closest('[data-verdict]');
+ if(v){const id=v.dataset.verdict;const cs=CHIPS[id];let good=0,bad=0;
+  cs.forEach((c,k)=>{const on=!!S.lab[id+':'+k];if(on&&c[1])good++;if(on&&!c[1])bad++});
+  const total=cs.filter(c=>c[1]).length;
+  const box=document.getElementById('v-'+id);
+  box.innerHTML=`<b>الحكم:</b> علّمت صح على ${good} من ${total} دليلًا، وعلّمت ${bad} دليلًا مش موجود في المصدر. ${good===total&&bad===0?'تمام — دي قراءة أمينة للمصدر.':'راجع الأدلة اللي علّمتها وقارنها بنص المصدر فوق.'}`;
+  box.classList.add('show');return}
+ const m=e.target.closest('[data-model]');if(m){document.getElementById(m.dataset.model).classList.add('show');return}
+ const f=e.target.closest('[data-filter]');
+ if(f){document.getElementById('qlist').innerHTML=DATA.questions.filter(q=>f.dataset.filter==='all'||q.skill===f.dataset.filter).map(qCard).join('');return}
+ if(e.target.id==='reset'){localStorage.removeItem(LS);location.reload();return}
+ if(e.target.id==='speak'){
+  const l=DATA.lessons[(location.hash.split('/')[1])||'l4'];
+  const txt=[l.title].concat(l.blocks.map(b=>b.t==='ul'?b.v.join('. '):(b.v||''))).join('. ');
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='ar-EG';u.rate=.95;speechSynthesis.speak(u)}catch(err){}
+  return}
+});
+document.getElementById('btn-theme').onclick=e=>{const b=document.body;const night=b.dataset.theme==='night';b.dataset.theme=night?'day':'night';e.currentTarget.setAttribute('aria-pressed',String(!night));e.currentTarget.textContent=night?'☾':'☀'};
 document.getElementById('btn-print').onclick=()=>window.print();
 window.addEventListener('hashchange',render);
 render();
+
 </script>
 </body>
 </html>
