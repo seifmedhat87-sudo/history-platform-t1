@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مِحوَر الزمن — التاريخ · الصف الأول الثانوي · ترم أول</title>
+<meta name="description" content="منصة تاريخ تفاعلية: خط زمن حي، ورشة المؤرخ لتحليل المصادر، خريطة، ومحرك إتقان يتذكّر أخطاءك. المحتوى منقول من كتاب الامتحان ٢٠٢٧ بصفحاته.">
+<meta name="theme-color" content="#1b1a17">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b1a17'/%3E%3Cpath d='M6 22h20M9 22l4-9 3 5 2-3 5 7' stroke='%23c08a2e' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --papyrus:#f3e8d2; --papyrus-2:#e9dcc0; --surface:#fffdf7; --surface-2:#faf3e4;
+  --ink:#1b1a17; --ink-2:#4a453c; --ink-3:#7d766a;
+  --gold:#b07d20; --gold-2:#8d6318; --gold-soft:#f6e8c8;
+  --nile:#1f6f6b; --nile-2:#154f4c; --nile-soft:#dceceb;
+  --brick:#a63d2f; --brick-soft:#f7e3df;
+  --ok:#1f7a4d; --ok-soft:#dff2e7;
+  --line:#d9cdb2; --line-2:#c4b596;
+  --r:14px; --r-s:9px; --pill:999px;
+  --sh:0 1px 2px rgba(27,26,23,.06), 0 14px 30px -22px rgba(27,26,23,.5);
+  --sh-2:0 2px 6px rgba(27,26,23,.07), 0 30px 60px -34px rgba(27,26,23,.55);
+  --f-head:"Noto Kufi Arabic","Cairo","Segoe UI",Tahoma,sans-serif;
+  --f-body:"Noto Sans Arabic","Cairo","Segoe UI",Tahoma,Arial,sans-serif;
+  --f-text:"Noto Naskh Arabic","Traditional Arabic","Times New Roman",serif;
+  --wrap:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papyrus);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.8;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:radial-gradient(circle at 18% 12%,rgba(176,125,32,.10),transparent 42%),radial-gradient(circle at 82% 78%,rgba(31,111,107,.10),transparent 46%)}
+h1,h2,h3,h4{font-family:var(--f-head);line-height:1.5;margin:0 0 .35em;font-weight:700;letter-spacing:-.2px}
+h1{font-size:clamp(1.65rem,1.2rem+1.6vw,2.5rem)}
+h2{font-size:clamp(1.25rem,1.05rem+.8vw,1.7rem)}
+h3{font-size:1.08rem}
+p{margin:0 0 .85em}
+a{color:var(--nile);text-decoration:none}
+a:hover{text-decoration:underline}
+small{font-size:.82rem}
+.wrap{width:min(var(--wrap),100% - 32px);margin-inline:auto;position:relative;z-index:1}
+.skip{position:absolute;inset-inline-start:-999px}
+.skip:focus{inset-inline-start:10px;top:10px;background:#fff;padding:8px 14px;border-radius:8px;z-index:99}
+.muted{color:var(--ink-3)}
+.center{text-align:center}
+
+/* ===== header ===== */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(27,26,23,.96);color:#f5efe2;backdrop-filter:blur(8px);border-bottom:1px solid rgba(176,125,32,.35)}
+.topbar .row{display:flex;align-items:center;gap:14px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:11px;color:#f7f1e3}
+.brand:hover{text-decoration:none}
+.brand-mark{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(160deg,#c08a2e,#8d6318);color:#1b1a17;font-family:var(--f-head);font-weight:700;font-size:1.05rem;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.brand b{display:block;font-family:var(--f-head);font-size:1.02rem;line-height:1.2}
+.brand span{display:block;font-size:.72rem;color:#c9bfa8;letter-spacing:.2px}
+.nav{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
+.nav button{background:none;border:0;color:#ded4bd;font-family:var(--f-body);font-size:.92rem;padding:8px 12px;border-radius:var(--pill);cursor:pointer}
+.nav button:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav button[aria-current="true"]{background:var(--gold);color:#1b1a17;font-weight:700}
+.tools{display:flex;gap:6px;margin-inline-start:6px}
+.ibtn{width:38px;height:38px;border-radius:11px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#e8dfc9;cursor:pointer;display:grid;place-items:center;font-size:1rem}
+.ibtn:hover{background:rgba(255,255,255,.14)}
+.ibtn[aria-pressed="true"]{background:var(--gold);color:#1b1a17;border-color:var(--gold)}
+.progress-rail{height:3px;background:rgba(255,255,255,.12)}
+.progress-rail i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c08a2e,#e3c37a);transition:width .4s}
+
+/* ===== hero ===== */
+.hero{position:relative;overflow:hidden;background:linear-gradient(175deg,#201f1b 0%,#2b2620 52%,#3a2f22 100%);color:#f7f1e3;border-bottom:1px solid rgba(176,125,32,.4)}
+.hero svg{position:absolute;inset-inline:0;bottom:0;width:100%;height:auto;opacity:.9}
+.hero .wrap{padding:56px 0 150px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;letter-spacing:.5px;color:#e3c37a;border:1px solid rgba(227,195,122,.4);padding:5px 12px;border-radius:var(--pill);margin-bottom:16px}
+.hero h1{color:#fff;max-width:22ch;margin-bottom:.3em}
+.hero h1 em{font-style:normal;color:#e3c37a}
+.hero p.lede{font-size:1.06rem;color:#d9cfb8;max-width:56ch}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid transparent;border-radius:var(--pill);padding:11px 20px;font-family:var(--f-body);font-size:.95rem;font-weight:600;cursor:pointer;background:var(--nile);color:#fff}
+.btn:hover{text-decoration:none;filter:brightness(1.06)}
+.btn.gold{background:linear-gradient(160deg,#c99a3f,#a8751f);color:#1b1a17}
+.btn.ghost{background:transparent;border-color:rgba(255,255,255,.3);color:#f0e8d5}
+.btn.sm{padding:7px 14px;font-size:.86rem}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #e3c37a;outline-offset:2px}
+
+/* ===== cards ===== */
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--sh)}
+.card.flat{box-shadow:none}
+.card h3{margin-bottom:.25em}
+.card .tag{display:inline-block;font-size:.72rem;letter-spacing:.3px;background:var(--gold-soft);color:var(--gold-2);border-radius:var(--pill);padding:2px 10px;margin-bottom:10px;font-weight:700}
+.section{padding:44px 0}
+.section > .wrap > h2{display:flex;align-items:center;gap:12px}
+.section > .wrap > h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line-2),transparent)}
+.kicker{color:var(--gold-2);font-weight:700;font-size:.8rem;letter-spacing:.6px;text-transform:uppercase}
+
+/* ===== timeline ===== */
+.tl{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+.tl-head{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--surface-2);flex-wrap:wrap}
+.tl-head b{font-family:var(--f-head)}
+.tl-zoom{margin-inline-start:auto;display:flex;gap:6px}
+.tl-zoom button{border:1px solid var(--line-2);background:#fff;border-radius:8px;padding:4px 10px;cursor:pointer;font-size:.85rem}
+.tl-track{position:relative;padding:22px 18px 8px;overflow-x:auto}
+.tl-lane{position:relative;height:74px;border-radius:10px;background:linear-gradient(90deg,#efe3c8,#f7efe0);border:1px solid var(--line);display:flex;overflow:hidden}
+.tl-seg{position:relative;border-inline-end:1px solid rgba(196,181,150,.7);display:flex;align-items:center;justify-content:center;padding:4px 6px;cursor:pointer;font-size:.78rem;text-align:center;color:var(--ink-2);transition:background .2s}
+.tl-seg:hover{background:rgba(176,125,32,.14)}
+.tl-seg[data-active="true"]{background:rgba(31,111,107,.16);color:var(--nile-2);font-weight:700}
+.tl-seg span{display:block;font-size:.68rem;color:var(--ink-3)}
+.tl-world{position:relative;height:52px;margin-top:8px;border-radius:10px;border:1px dashed var(--line-2);background:repeating-linear-gradient(45deg,#fbf6ea,#fbf6ea 8px,#f6eeda 8px,#f6eeda 16px);display:flex;overflow:hidden}
+.tl-world .tl-seg{border-inline-end:1px dashed var(--line-2);font-size:.72rem;background:transparent}
+.tl-world .tl-seg:hover{background:rgba(166,61,47,.1)}
+.tl-scale{display:flex;justify-content:space-between;font-size:.7rem;color:var(--ink-3);padding:6px 2px 0}
+.tl-detail{padding:16px 18px 20px;border-top:1px solid var(--line);background:var(--surface-2)}
+.tl-detail h3{margin-bottom:.2em}
+.tl-detail .facts{display:grid;gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.tl-detail .facts li{display:flex;gap:9px;font-size:.94rem;color:var(--ink-2)}
+.tl-detail .facts li::before{content:"◆";color:var(--gold);font-size:.7rem;line-height:1.9}
+.src{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;color:var(--gold-2);background:var(--gold-soft);border-radius:var(--pill);padding:2px 10px;margin-top:10px}
+
+/* ===== lesson ===== */
+.lesson-grid{display:grid;grid-template-columns:250px 1fr;gap:22px;align-items:start}
+.toc{position:sticky;top:70px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.toc b{font-family:var(--f-head);font-size:.9rem;display:block;margin-bottom:8px;color:var(--ink-2)}
+.toc a{display:block;font-size:.88rem;color:var(--ink-2);padding:6px 8px;border-radius:8px;border-inline-start:2px solid transparent}
+.toc a:hover{background:var(--surface-2);text-decoration:none}
+.toc a[data-active="true"]{border-inline-start-color:var(--gold);background:var(--gold-soft);color:var(--gold-2);font-weight:700}
+.reader{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:26px 28px;box-shadow:var(--sh);font-family:var(--f-text);font-size:1.12rem;line-height:2}
+.reader h2,.reader h3{font-family:var(--f-head)}
+.reader .src-line{font-family:var(--f-body);font-size:.78rem;color:var(--ink-3);border-inline-start:3px solid var(--gold);padding-inline-start:10px;margin:0 0 18px}
+.reader blockquote{margin:14px 0;padding:12px 16px;background:var(--gold-soft);border-inline-start:4px solid var(--gold);border-radius:0 var(--r-s) var(--r-s) 0;font-family:var(--f-text)}
+.reader ul{padding-inline-start:22px}
+.reader li{margin-bottom:.35em}
+.reader .def{background:var(--nile-soft);border:1px solid #bfdcd9;border-radius:var(--r-s);padding:12px 14px;margin:12px 0;font-family:var(--f-text)}
+.reader .def b{font-family:var(--f-head);color:var(--nile-2);display:block;font-size:.92rem;margin-bottom:4px}
+.reader table{width:100%;border-collapse:collapse;margin:14px 0;font-family:var(--f-body);font-size:.92rem}
+.reader th,.reader td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}
+.reader th{background:var(--surface-2);font-family:var(--f-head);font-size:.86rem}
+
+/* ===== quiz ===== */
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-bottom:14px;box-shadow:var(--sh)}
+.q .qmeta{display:flex;gap:8px;flex-wrap:wrap;font-size:.74rem;color:var(--ink-3);margin-bottom:8px}
+.q .qmeta i{font-style:normal;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--pill);padding:1px 9px}
+.q .stem{font-family:var(--f-text);font-size:1.08rem;margin-bottom:12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);background:#fff;border-radius:11px;padding:10px 13px;cursor:pointer;font-family:var(--f-text);font-size:1rem;text-align:start;width:100%}
+.opt:hover{border-color:var(--gold);background:var(--gold-soft)}
+.opt b{font-family:var(--f-head);font-size:.82rem;color:var(--gold-2);min-width:18px}
+.opt[data-state="right"]{border-color:var(--ok);background:var(--ok-soft)}
+.opt[data-state="wrong"]{border-color:var(--brick);background:var(--brick-soft)}
+.explain{margin-top:10px;font-size:.92rem;background:var(--surface-2);border:1px dashed var(--line-2);border-radius:10px;padding:10px 12px;display:none}
+.explain.show{display:block}
+.explain b{font-family:var(--f-head);font-size:.82rem;color:var(--nile-2)}
+
+/* ===== mastery ===== */
+.ring{--p:0;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--gold) calc(var(--p)*1%),#e8dcc2 0);position:relative;flex:none}
+.ring::after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--surface)}
+.ring span{position:relative;font-family:var(--f-head);font-size:.85rem;font-weight:700}
+.bar{height:8px;border-radius:var(--pill);background:#e8dcc2;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--nile),#3f9a94);border-radius:var(--pill);transition:width .5s}
+.stat{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line)}
+.stat:last-child{border-bottom:0}
+.stat .txt{flex:1;min-width:0}
+.stat .txt b{font-family:var(--f-head);font-size:.95rem;display:block}
+.stat .txt small{color:var(--ink-3)}
+
+/* ===== workshop ===== */
+.ws{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.source-card{background:linear-gradient(160deg,#fffdf7,#f7eeda);border:1px solid var(--line-2);border-radius:var(--r);padding:20px;font-family:var(--f-text);font-size:1.05rem}
+.source-card .kind{font-family:var(--f-body);font-size:.72rem;background:var(--brick-soft);color:var(--brick);border-radius:var(--pill);padding:2px 10px;display:inline-block;margin-bottom:10px;font-weight:700}
+.moves{display:grid;gap:12px}
+.move{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-s);padding:12px 14px}
+.move label{font-family:var(--f-head);font-size:.88rem;display:block;margin-bottom:6px}
+.move textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-family:var(--f-text);font-size:1rem;background:#fff;resize:vertical}
+.move .hint{font-size:.78rem;color:var(--ink-3);margin-top:4px}
+
+/* ===== footer ===== */
+footer{background:#1b1a17;color:#c9bfa8;padding:30px 0;margin-top:40px;font-size:.88rem}
+footer .wrap{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+footer a{color:#e3c37a}
+
+/* ===== mobile ===== */
+@media (max-width:900px){
+  .lesson-grid{grid-template-columns:1fr}
+  .toc{position:static;display:flex;gap:6px;overflow-x:auto;padding:10px}
+  .toc b{display:none}
+  .toc a{white-space:nowrap;border-inline-start:0;border-bottom:2px solid transparent}
+  .toc a[data-active="true"]{border-bottom-color:var(--gold)}
+  .ws{grid-template-columns:1fr}
+  .hero .wrap{padding:40px 0 120px}
+  .nav{order:3;width:100%;overflow-x:auto;margin:0}
+  .nav button{white-space:nowrap}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .reader{padding:18px 16px;font-size:1.06rem}
+  .brand span{display:none}
+}
+@media print{
+  .topbar,.nav,.tools,.hero-actions,.toc,footer,.tl-zoom{display:none!important}
+  body{background:#fff}
+  .card,.reader,.tl{box-shadow:none;border-color:#bbb}
+  .reader{font-size:12pt}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body[data-theme="night"]{
+  --papyrus:#15140f; --papyrus-2:#1c1a14; --surface:#201e18; --surface-2:#262319;
+  --ink:#f2ead6; --ink-2:#cfc5ad; --ink-3:#a49a85;
+  --line:#3a3527; --line-2:#4a4331; --gold-soft:#332b18; --nile-soft:#173231;
+}
+body[data-theme="night"] .opt{background:#241f18}
+body[data-theme="night"] .tl-lane{background:linear-gradient(90deg,#2a2519,#221f17)}
+body[data-theme="night"] .tl-world{background:repeating-linear-gradient(45deg,#221f17,#221f17 8px,#252117 8px,#252117 16px)}
+body[data-theme="night"] .source-card{background:linear-gradient(160deg,#221f18,#262219)}
+body[data-theme="night"] .move textarea{background:#1a1813;color:var(--ink)}
+body[data-theme="night"] .tl-zoom button{background:#241f18;color:var(--ink)}
+</style>
+</head>
+<body data-theme="day">
+<a class="skip" href="#app">تخطَّ إلى المحتوى</a>
+<header class="topbar">
+  <div class="wrap row">
+    <a class="brand" href="#/home" data-go="home">
+      <span class="brand-mark" aria-hidden="true">◷</span>
+      <span><b>مِحوَر الزمن</b><span>التاريخ · الصف الأول الثانوي · ترم أول</span></span>
+    </a>
+    <nav class="nav" aria-label="التنقل">
+      <button data-go="home" aria-current="true">الرئيسية</button>
+      <button data-go="timeline">خط الزمن</button>
+      <button data-go="lessons">الدروس</button>
+      <button data-go="lab">ورشة المؤرخ</button>
+      <button data-go="quiz">بنك الأسئلة</button>
+      <button data-go="dash">تقدُّمي</button>
+    </nav>
+    <div class="tools">
+      <button class="ibtn" id="btn-theme" aria-pressed="false" title="الوضع الليلي" aria-label="الوضع الليلي">☾</button>
+      <button class="ibtn" id="btn-font" aria-pressed="false" title="خط أكبر" aria-label="تكبير الخط">أ+</button>
+      <button class="ibtn" id="btn-print" title="طباعة الملخص" aria-label="طباعة">⎙</button>
+    </div>
+  </div>
+  <div class="progress-rail"><i id="rail"></i></div>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div class="wrap">
+    <span>مِحوَر الزمن — منصة تاريخ تفاعلية للصف الأول الثانوي، الفصل الدراسي الأول.</span>
+    <span class="muted">المحتوى منقول من كتاب الامتحان ٢٠٢٧ (الصف الأول الثانوي) مع ذكر رقم الصفحة لكل معلومة. ليست منشورًا رسميًا لوزارة التربية والتعليم.</span>
+  </div>
+</footer>
+
+<script>
+const SRC='كتاب الامتحان ٢٠٢٧ — الصف الأول الثانوي، الفصل الدراسي الأول';
+const DATA={
+ meta:{title:'مِحوَر الزمن',sub:'التاريخ · الصف الأول الثانوي · الفصل الدراسي الأول',src:SRC},
+ units:[
+  {id:'u1',n:'الوحدة الأولى',title:'مدخل لدراسة حضارة مصر والعالم القديم',page:6,lessons:['l1','l2','l3'],bankPage:54},
+  {id:'u2',n:'الوحدة الثانية',title:'حضارة مصر القديمة (الفرعونية)',page:64,lessons:['l4','l5','l6','l7','l8','l9'],bankPage:165}
+ ],
+ lessons:{
+  l1:{unit:'u1',n:'الدرس الأول',title:'الحضارة والتاريخ',page:7,pages:'٧–٢٤',
+   goals:['مفهوم الحضارة والعلاقة بين استقرار الأمن وقيام الحضارة','أهمية التواصل والاستفادة من الحضارات الأخرى','أهمية دراسة التاريخ وأقسام العصور التاريخية'],
+   blocks:[
+    {t:'p',v:'في البداية عاش الإنسان حياة التنقل والترحال بحثًا عن الطعام، ومع مرور الزمن انتقل إلى ضفاف الأنهار فعرف الزراعة وعرف معها حياة الاستقرار، فنشأت أقدم الحضارات الإنسانية، وبعد اختراع الإنسان للكتابة بدأ تدوين الأحداث ومعرفة التاريخ.'},
+    {t:'h3',v:'مفهوم الحضارة'},
+    {t:'def',v:'الحضارة: ثمرة أي مجهود يقوم به الإنسان نتيجة تفاعله مع البيئة لتحسين ظروف حياته على وجه الأرض ماديًا أو معنويًا، لتعمير الكون الذي يعيش فيه.'},
+    {t:'p',v:'من مفهوم الحضارة نستنتج أن تعمير الأرض إحدى غايات وجود الإنسان عليها، وأن الظروف البيئية لها دور كبير في تحديد سمات كل حضارة.'},
+    {t:'ul',v:['الحضارة المصرية القديمة وحضارة بلاد الرافدين حضارتان زراعيتان بسبب وجود الأنهار والسهول الفيضية.','حضارة فينيقيا حضارة تجارية بسبب موقعها على البحر المتوسط الذي استفادت منه في النقل التجاري بين الدول الكبرى القديمة.']},
+    {t:'p',v:'ولكل حضارة إسهامات تستفيد منها الإنسانية: مادية مثل العمارة (المدن والمعابد والمقابر) والمنحوتات والنقوش والاختراعات، ومعنوية تشمل الفكر والآداب والفنون والعلوم المختلفة (الرياضيات والهندسة والفلك والطب).'},
+    {t:'h3',v:'مفهوم الحضارة عند ول ديورانت'},
+    {t:'quote',v:'نظام اجتماعي يُعين الإنسان على الزيادة من إنتاجه الثقافي، ويبدأ عندما ينتهي الاضطراب والقلق وتحقيق الأمن؛ لأنه إذا تحرر الإنسان من خوفه تظهر لديه دوافع التطلع وعوامل الإبداع والإنشاء.',src:'ول ديورانت — كما في الكتاب ص٨'},
+    {t:'p',v:'من ذلك نستنتج وجود علاقة بين استقرار الأمن وقيام الحضارة: معظم الإبداعات والإنشاءات في الحضارة المصرية القديمة ظهرت في العصور التي اتسمت بالأمن والاستقرار (مثل الأهرامات في عصر الدولة القديمة)، أما في عصور الاضطرابات وعدم الاستقرار فتعرضت بعض الإبداعات للخطر ولم تظهر إبداعات جديدة.'},
+    {t:'p',v:'وبعد نشأة الحضارات تبادلت الشعوب هذا التراث الحضاري فانتقل عبر الأماكن والأزمنة، فحدث التأثير والتأثر.'},
+    {t:'h3',v:'مفهوم التاريخ'},
+    {t:'def',v:'التاريخ: علم يتناول النشاط الإنساني في كافة الأزمنة المختلفة لمعرفة الماضي وفهم الحاضر واستشراف المستقبل.'},
+    {t:'h3',v:'أهمية دراسة علم التاريخ'},
+    {t:'ul',v:['استخلاص العبر من تاريخ الأمم السابقة.','إبراز القدوة الصالحة من الشخصيات التاريخية التي تركت بصمات واضحة على شعوبها ليقتدي بها الإنسان.','تنمية الشعور بالمسئولية في المحافظة على المكاسب التي حققها المجتمع والمضي بها قدمًا والمساهمة في حل مشكلاته.','الابتعاد عن التعصب؛ لأنه يبين أن العالم لم يقم على حضارة واحدة أو عنصر واحد أو لغة واحدة، فلكل أمة فضلها على الإنسانية الذي لا ينكره التاريخ.']},
+    {t:'h3',v:'العصور التاريخية'},
+    {t:'p',v:'بدأت باختراع الإنسان للكتابة واستعمالها في تدوين الأحداث ومظاهر الحياة المختلفة لدى الشعوب القديمة وحتى وقتنا الحاضر، وقسم المؤرخون العصور التاريخية إلى أربعة عصور:'},
+    {t:'table',head:['العصر','من','إلى','أهم ملامحه'],rows:[
+      ['العصور القديمة','أواخر الألف الرابعة قبل الميلاد','عام ٤٧٦م (سقوط الإمبراطورية الرومانية الغربية)','اكتشاف الزراعة التي ساعدت على الاستقرار، ومعرفة الكتابة، وبناء المقابر والمعابد، وقيام حضارات كبرى في الشرق القديم وحوض البحر المتوسط: العراق القديم، ومصر القديمة، وفينيقيا، وفارس، ثم اليونان والرومان.'],
+      ['العصور الوسطى','عام ٤٧٦م','عام ١٤٥٣م (فتح القسطنطينية)','انتشار المسيحية وسيطرة الكنيسة الكاثوليكية في أوروبا على شتى نواحي الحياة، وقيام نظام الإقطاع وسيطرة الجهل والتخلف في أوروبا، وظهور الإسلام في القرن السابع الميلادي وانتشار الفتوحات الإسلامية، وازدهار الحضارة العربية الإسلامية من الصين شرقًا وحتى الأندلس غربًا.'],
+      ['العصور الحديثة','عام ١٤٥٣م','عام ١٩١٤م (قيام الحرب العالمية الأولى)','ظهور النهضة الأوروبية، وقيام الثورة الصناعية، وحركة الكشوف الجغرافية، وحركة الاستعمار الأوروبي.'],
+      ['التاريخ المعاصر','بداية الحرب العالمية الأولى ١٩١٤م','الآن','ظهور حركات التحرر والاستقلال من الاستعمار، والثورة المعلوماتية والتكنولوجية والاختراعات العلمية المتنوعة، وهبوط الإنسان على سطح القمر واستكشاف الكواكب الأخرى. ومن سلبيات هذا العصر: الحروب العالمية المدمرة للبشرية، وتلوث البيئة، وتفشي الأمراض الخطيرة.']]},
+    {t:'h3',v:'مراجعة تحليلية'},
+    {t:'ul',v:['الرابط المشترك بين مفهومي التاريخ والحضارة: الأنشطة البشرية المختلفة التي نتج عنها المظاهر الحضارية المختلفة والاهتمام بدراسة علم التاريخ.','الفرق بين المفهومين: الحضارة ارتبط ظهورها بمعرفة الإنسان للنشاط الزراعي وحياة الاستقرار، أما التاريخ فارتبطت بدايته بمعرفة الإنسان الكتابة وتدوين الأحداث ومظاهر الحياة.','التأثير المتبادل بين الحضارات: انتقل التراث الحضاري من مكان لآخر عبر الأزمنة كسلسلة متصلة الحلقات مع تميز كل حضارة بهويتها الثقافية وخصوصيتها العقائدية.']}
+   ]},
+  l2:{unit:'u1',n:'الدرس الثاني',title:'مصادر دراسة الحضارات',page:25,pages:'٢٥–٤١',
+   goals:['المقصود بالمصدر الأولي والمصدر الثانوي','أهمية المصادر في دراسة الحضارة','التفريق بين أنواع المصادر'],
+   blocks:[
+    {t:'p',v:'تنقسم مصادر دراسة الحضارات إلى قسمين: المصادر الأولية، والمصادر الثانوية (المراجع).'},
+    {t:'p',v:'وتشمل المصادر الأولية: الآثار، والبرديات، والأوستراكا، والنقود والمسكوكات. وتشمل المصادر الثانوية: كتابات الفلاسفة، والأساطير، وكتابات المؤرخين القدماء.'},
+    {t:'h3',v:'أهمية المصادر جميعها'},
+    {t:'ul',v:['أنها من إنتاج الإنسان نتيجة لتفاعله مع البيئة.','أنها مصادر توثيق للمعلومات والأحداث التاريخية وسردها.','أنه بدونها يصعب التوصل إلى الحقائق التاريخية ودراستها.']},
+    {t:'h3',v:'أولًا: المصادر الأولية'},
+    {t:'def',v:'المصادر الأولية: كل ما كُتب أو نُقش وينتمي لزمن وقوع الحدث.'},
+    {t:'p',v:'ميزتها أنها أكثر دقة من المصادر الثانوية لأنها معاصرة للأحداث وقت وقوعها. ومن أنواعها:'},
+    {t:'h3',v:'١) الآثار'},
+    {t:'p',v:'تعد المصدر الأساسي لدراسة الحضارات، وتشمل جميع البقايا الأثرية القائمة مثل الأهرامات والمعابد.'},
+    {t:'p',v:'ومن الآثار النقوش: الرسوم والكتابات المدونة على مواد صلبة مثل الحجر والرخام والخشب والصلصال والمعادن خاصة البرونز، وتنقسم إلى نقوش غائرة ونقوش بارزة.'},
+    {t:'table',head:['الأثر','ما هو','ما يحتويه'],rows:[
+      ['حجر بالرمو','لوحة كبيرة من حجر الديوريت الأسود يبلغ طولها حوالي مترين، عُثر عليها في مدينة منف','أسماء جميع من حكموا مصر منذ عصر ما قبل الأسرات وحتى ثالث ملوك الأسرة الخامسة، وأهم الأحداث التاريخية مثل الحروب وإقامة المعابد وإقامة التماثيل الكبيرة ذات الأهمية الخاصة'],
+      ['صلاية الملك نعرمر (مينا)','لوحة من حجر الشيست الأخضر ترجع للأسرة الأولى','رسومات بارزة من الأمام والخلف تشمل صورة الملك نعرمر وهو يضرب الأعداء، ومناظر للجنود، وأشكالًا تشريفية ورمزية']]},
+    {t:'p',v:'معلومة إثرائية: ورد ترتيب ملوك مصر الفرعونية من خلال قوائم الكرنك وأبيدوس وسقارة بالإضافة إلى حجر بالرمو.'},
+    {t:'h3',v:'٢) البرديات'},
+    {t:'def',v:'البرديات: المادة الوثائقية المكتوبة على لفائف من الورق المصنوع من نبات البردى، وتعد مصدرًا خصيبًا لكثير من جوانب الحضارة المختلفة.'},
+    {t:'p',v:'من أمثلتها بردية إيبرس في مجال الطب، وترجع أهميتها إلى أنها تعد أقدم مخطوطة علمية محفوظة قدمتها الحضارة المصرية القديمة، ومرجعًا مهمًا لأمراض (الباطنة والعيون والجلد والأطراف والنساء وبعض الجراحات)، وتتضمن بعض المصطلحات الخاصة بالتشريح الفسيولوجي والعلاج.'},
+    {t:'p',v:'وكانت مصر المصدر الوحيد لورق البردى، وكانت تصدره للشعوب الأخرى.'},
+    {t:'p',v:'وكان ورق البردى في مصر الفرعونية لا يستخدم إلا في الفرق المتقدمة بالمدارس والمعابد وكتابة الوثائق المهمة، وذلك بسبب صعوبة الحصول عليه حيث كان من أهم السلع التجارية المصرية، وصعوبة مسح الحبر المستخدم في الكتابة عليه.'},
+    {t:'h3',v:'٣) الأوستراكا'},
+    {t:'def',v:'الأوستراكا: كسرات الفخار والأحجار المكتوب عليها، وتسمى (شقفة).'},
+    {t:'p',v:'استخدمتها كل من الطبقتين المتوسطة والفقيرة للكتابة عليها لأنها مادة متوفرة يسهل الحصول عليها وغير مكلفة للكتابة، نظرًا لصعوبة الحصول على ورق البردى. ولذلك استُخدمت في مختلف أشكال الحياة اليومية مثل الإيصالات والخطابات، والتدريب على الكتابة.'},
+    {t:'h3',v:'٤) النقود والمسكوكات'},
+    {t:'def',v:'النقود والمسكوكات: قطع معدنية تحمل ختمًا من السلطة العامة لضمان وزنها ودرجة نقائها.'},
+    {t:'p',v:'تعتبر أحد مصادر دراسة الحضارات باعتبارها مادة مؤرخة يمكن من خلالها تحديد العصور التاريخية، والأحداث السياسية (من خلال النقوش والكتابات المدونة على العملة)، والملوك والحكام في تلك الفترة (من خلال الصور والكتابات)، والحالة الاقتصادية (من خلال نوع المعدن المصنوع منه العملة).'},
+    {t:'p',v:'وأول من قاموا بسك العملة أهل مدينة ليديا بآسيا الصغرى في عهد الملك كرويسوس، وكانت من الذهب أو الفضة الخالص. (الكتاب لا يذكر السنة بدقة على هذه الصفحة، فلم نُثبّت رقمًا.)'},
+    {t:'h3',v:'ثانيًا: المصادر الثانوية (المراجع)'},
+    {t:'def',v:'المصادر الثانوية: المؤلفات التي كُتبت بعد مرور سنوات عديدة من وقوع الحدث، واعتمد في كتابتها على المصادر الأولية (الأصلية).'},
+    {t:'p',v:'ميزاتها أنها متوفرة وسهل الحصول عليها، وتعد بديلًا عن المصادر الأولية المفقودة. وتشمل البحوث والمقالات العلمية التي كتبها المتخصصون والباحثون الذين لم يعاصروا الأحداث التاريخية، وكتابات الفلاسفة والشعراء، والأساطير.'},
+    {t:'table',head:['النوع','من أمثلته','قيمته كمصدر'],rows:[
+      ['كتابات المؤرخين القدماء','مانيتون السمنودي: أول مؤرخ مصري قديم قام بكتابة تاريخ مصر، وكان كاهنًا في عهد الملك بطلميوس الثاني الذي كلفه بكتابة تاريخ مصر القديمة','توثيق تاريخ مصر'],
+      ['كتابات المؤرخين القدماء','هيرودوت: مؤرخ إغريقي زار مصر وكتب عنها في كتابه «تمحيص الأخبار»','وصف مصر من شاهد خارجي'],
+      ['كتابات الفلاسفة والشعراء','هوميروس صاحب الإلياذة والأوديسة','مصدر رئيس للمعلومات الاجتماعية والاقتصادية والحضارية لبلاد الإغريق القديمة'],
+      ['الأساطير','قصة إيزيس وأوزوريس في مصر الفرعونية، وقصة الطوفان في بلاد العراق القديم','جزء من التراث الشعبي ومصدر أدبي يعكس كثيرًا من صور الحياة الاجتماعية والسياسية']]},
+    {t:'p',v:'توضيح مهم: تنتمي بعض الكتابات السابقة إلى زمن وقوع الحدث، لكنها تعتمد بشكل كبير على الأسلوب الفلسفي أو البلاغي أو الخيال أكثر من اعتمادها على الكتابة التاريخية الموضوعية الدقيقة، لذلك تعد من المصادر الثانوية.'},
+    {t:'p',v:'والإلياذة والأوديسة أعظم ملحمة في العالم القديم؛ فالإلياذة تدور حول حصار مدينة طروادة والحرب التي أدت إلى سقوطها، والأوديسة تدور حول رحلة العودة للأميرال منتصرًا في حرب طروادة والأهوال التي واجهته.'}
+   ]},
+  l3:{unit:'u1',n:'الدرس الثالث',title:'عوامل قيام الحضارات',page:42,pages:'٤٢–٥٣',
+   goals:['عوامل قيام حضارات العالم القديم وأثر كل عامل','عوامل قيام الحضارة المصرية القديمة (طبيعية وبشرية)','دور الإنسان المصري القديم في بناء حضارة بلده'],
+   blocks:[
+    {t:'p',v:'منح الله المنطقة العربية العديد من المقومات والعوامل التي ساهمت في قيام حضارات مزدهرة بين حضارات العالم القديم.'},
+    {t:'h3',v:'عوامل قيام حضارات العالم القديم'},
+    {t:'ul',v:['وجود الأنهار التي ساعدت على الزراعة: نهر النيل في مصر، ونهرا دجلة والفرات في بلاد العراق.','الموقع الجغرافي المتوسط للعالم القديم.','اعتدال المناخ وملاءمته للنشاط البشري.','عدم وجود حواجز أو موانع طبيعية بين أجزائها مما عزز التواصل بين الشعوب والحضارات.','وفرة الثروات المعدنية من صخور ومعادن بالإضافة إلى النباتات والحيوانات مما أتاح الفرصة لاستثمارها.','كفاح الإنسان وتكيفه مع بيئته الجغرافية ومجهوداته العظيمة في بناء الحضارة الإنسانية.']},
+    {t:'h3',v:'عوامل قيام الحضارة المصرية القديمة'},
+    {t:'p',v:'وبما أن مصر تعد صاحبة أقدم حضارات العالم القديم، فتُدرس عوامل قيامها في: عوامل طبيعية (نهر النيل، والموقع الجغرافي المتميز، والثروات المعدنية، والحدود الطبيعية الآمنة، والمناخ) وعوامل بشرية.'},
+    {t:'h3',v:'١) نهر النيل'},
+    {t:'p',v:'يرجع سر عظمة نهر النيل وأهميته إلى تكوينه الطبيعي، فهو ينحدر من الجنوب للشمال حاملًا معه الماء والطمي الذي ساعد على قيام الزراعة، وإلى اكتساب المصريين منه قيمًا كثيرة:'},
+    {t:'ul',v:['الوحدة والتضامن: كان فيضان النيل سببًا في توحيد جهود المصريين لإقامة الجسور والحفاظ على مياه الفيضان، فعاشوا شعبًا واحدًا عبر التاريخ.','التعاون والتكامل: ساعد نهر النيل المصريين على تبادل المحاصيل ونشاط التجارة الداخلية والتكامل بين الشمال والجنوب.','التواصل: ساعد وجود النهر على الاهتمام ببناء السفن التي يحملها تياره نحو الشمال وتدفعها الرياح الشمالية السائدة نحو الجنوب، فأدى ذلك إلى تواصل المصريين وتماسكهم، ونشر حضارتهم في البلاد المجاورة، فحدث التأثير والتأثر.']},
+    {t:'h3',v:'٢) الموقع الجغرافي المتميز'},
+    {t:'p',v:'تعد مصر بمثابة قلب العالم القديم وحلقة الاتصال بين أقطاره وشعوبه؛ لأنها ملتقى القارات الثلاث آسيا وأفريقيا وأوروبا، وتطل على بحرين مهمين هما البحر الأحمر والبحر المتوسط. وقد أدى ذلك إلى سهولة الاتصال والتأثير والتأثر بالحضارات التي قامت في العالم القديم.'},
+    {t:'quote',v:'مصر حجر الزاوية في الثلاثية القارية التي يتألف منها العالم القديم، وهي بوابة مشتركة لأفريقيا وآسيا والمدخل الحقيقي لأفريقيا من الشمال.',src:'بمعنى ما ورد عن جمال حمدان في «شخصية مصر» — الكتاب ص٤٣'},
+    {t:'h3',v:'٣) الثروات المعدنية'},
+    {t:'p',v:'أنعم الله على مصر بالصخور والمعادن التي كانت أغلى الثروات بالنسبة للمصري القديم وساعدت على قيام الحضارة الفرعونية: من الصخور الجرانيت والرخام والأحجار الكريمة، ومن المعادن الذهب والنحاس والحديد وغيرها. واستخدمها المصري القديم في صناعة أدواته، وبناء الأهرامات، ونحت التماثيل، والصناعات المعدنية.'},
+    {t:'h3',v:'٤) الحدود الطبيعية الآمنة'},
+    {t:'ul',v:['شمالًا: البحر المتوسط.','شرقًا: البحر الأحمر.','جنوبًا: الجنادل، وهي كتل صخرية ضخمة تعترض مجرى نهر النيل.','شرق وغرب وادي النيل: الصحراوان.']},
+    {t:'p',v:'وتعد هذه الحدود الطبيعية بمثابة الدروع الواقية للمصريين؛ لأنها ساعدتهم على الدفاع عن بلادهم ومقاومة المعتدين والطامعين في خيراتهم، وعلى تحقيق الأمن والاستقرار.'},
+    {t:'h3',v:'٥) المناخ'},
+    {t:'ul',v:['اختلاف درجة حرارة الفصول ساعد على تنوع الغلات فأدى للرخاء ورغد العيش.','الجفاف ساعد على حماية الآثار وبقاء الآثار المصرية القديمة.','الاعتدال والشمس المشرقة والسماء الصافية ساعدت على نشاط المصريين.']},
+    {t:'h3',v:'٦) العوامل البشرية'},
+    {t:'p',v:'تتمثل في الإنسان المصري المحب لوطنه: بذل المصريون القدماء مجهودًا عظيمًا من أجل تسخير كل ما وهبه الله من موارد ومناخ لمصلحتهم، وأنفقوا الكثير من الوقت لإنتاج أعظم حضارة عرفها التاريخ، فكان الجهد والكفاح هما حجرا الأساس اللذان قامت عليهما الحضارة المصرية القديمة.'},
+    {t:'quote',v:'لم تكن مصر هبة النيل فحسب كما ذكره هيرودوت، بل مصر هبة النيل والمصريين.',src:'الكتاب ص٤٥'}
+   ]}
+  },
+ eras:[
+  {id:'pre',name:'عصور ما قبل التاريخ',from:'منذ خلق الله الإنسان',to:'أواخر الألف الرابعة ق.م',short:'ما قبل التاريخ',w:8,color:'#b9a888',facts:['عصور ما قبل معرفة الإنسان الكتابة، وتبدأ منذ خلق الله الإنسان على سطح الأرض إلى أن نجح الإنسان في معرفة الكتابة.','في تلك الفترة ترك الإنسان آثارًا صامتة من الأدوات والأسلحة والأواني.'],world:'—',page:5},
+  {id:'anc',name:'العصور القديمة',from:'أواخر الألف الرابعة ق.م',to:'٤٧٦م',short:'القديمة',w:22,color:'#c08a2e',facts:['اكتشاف الزراعة التي ساعدت على الاستقرار.','معرفة الكتابة وتدوين الأحداث.','بناء المقابر والمعابد.','قيام حضارات كبرى: العراق القديم، ومصر القديمة، وفينيقيا، وفارس، ثم اليونان والرومان.','ظهور ديانتين سماويتين: اليهودية ثم المسيحية.','انقسام الإمبراطورية الرومانية إلى قسمين: شرقية (الدولة البيزنطية وعاصمتها القسطنطينية) وغربية (عاصمتها روما) سقطت على يد البربر عام ٤٧٦م، وبسقوطها سقطت آخر حضارات العصور القديمة.'],world:'قيام حضارات الشرق القديم وحوض البحر المتوسط',page:6},
+  {id:'mid',name:'العصور الوسطى',from:'٤٧٦م',to:'١٤٥٣م',short:'الوسطى',w:20,color:'#1f6f6b',facts:['اصطبغت بالصبغة الدينية: انتشار المسيحية وسيطرة الكنيسة الكاثوليكية في أوروبا على شتى نواحي الحياة.','قيام نظام الإقطاع وسيطرة الجهل والتخلف في أوروبا.','ظهور الإسلام في القرن السابع الميلادي وانتشار الفتوحات الإسلامية.','ازدهار الحضارة العربية الإسلامية من الصين شرقًا وحتى الأندلس غربًا.','تفوق حضاري للشرق، بينما عاشت أوروبا عصور ظلام.'],world:'فتح القسطنطينية عام ١٤٥٣م وسقوط الإمبراطورية الرومانية الشرقية',page:6},
+  {id:'mod',name:'العصور الحديثة',from:'١٤٥٣م',to:'١٩١٤م',short:'الحديثة',w:18,color:'#a63d2f',facts:['ظهور النهضة الأوروبية.','قيام الثورة الصناعية بعد اكتشاف طاقة البخار.','حركة الكشوف الجغرافية واكتشاف أراضٍ جديدة مثل الأمريكتين وأستراليا.','حركة الاستعمار الأوروبي: زيادة حاجة دول أوروبا للمواد الخام والأسواق لتصريف منتجاتها.'],world:'الكشوف الجغرافية والثورة الصناعية والاستعمار الأوروبي',page:6},
+  {id:'con',name:'التاريخ المعاصر',from:'١٩١٤م',to:'الآن',short:'المعاصر',w:16,color:'#4a453c',facts:['ظهور حركات التحرر والاستقلال من الاستعمار رغم الحروب العالمية المدمرة.','الثورة المعلوماتية والتكنولوجية والاختراعات العلمية المتنوعة.','هبوط الإنسان على سطح القمر واستكشاف الكواكب الأخرى.','من سلبياته: الحروب العالمية المدمرة للبشرية، وتلوث البيئة، وتفشي الأمراض الخطيرة.'],world:'حربان عالميتان ثم ثورة معلوماتية',page:6}
+ ],
+ questions:[
+  {id:'q1',lesson:'l1',page:9,skill:'فهم',stem:'ركز ول ديورانت في مفهومه للحضارة على:',opts:['التقدم في الجوانب الاقتصادية.','التقدم في العمران والفن.','تأثير الدين في حياة الشعوب.','التقدم في الجوانب المادية.'],a:2,why:'النص في ص٨ ينقل تعريفه: نظام اجتماعي يُعين الإنسان على الزيادة من إنتاجه الثقافي، ويبدأ عندما ينتهي الاضطراب والقلق وتحقيق الأمن. وسبب الإجابة كما ورد في الكتاب ص٩: تبدأ الحضارة عنده مع انتهاء الاضطراب والقلق واستقرار الأمن.'},
+  {id:'q2',lesson:'l1',page:9,skill:'تطبيق',stem:'أي من أهداف دراسة التاريخ تدل عليها صورة المتحف المصري الكبير الذي تم افتتاحه في نوفمبر؟',opts:['استخلاص العبر من تاريخ الأمم السابقة.','الشعور بالمسئولية والحرص على مكتسبات المجتمع.','إبراز القدوة الصالحة.','الاعتراف بدور الأمم السابقة.'],a:1,why:'سبب الإجابة في الكتاب ص٩: إنشاء المتحف المصري الكبير يؤكد شعور الدولة المصرية (قيادة وشعبًا) بالمسئولية في الحفاظ على مكسبات المجتمع من التاريخ القديم.'},
+  {id:'q3',lesson:'l1',page:9,skill:'تحليل',stem:'أدى قيام الثورة الصناعية في أوروبا إلى ظهور أحد سلبيات العصور الحديثة المتمثلة في:',opts:['اشتعال الحروب العالمية.','استغلال موارد البيئة.','قيام الاستعمار الأوروبي.','تفشي الأمراض الخطيرة.'],a:2,why:'سبب الإجابة في الكتاب ص٩: ترتب على قيام الثورة الصناعية زيادة حاجة دول أوروبا للمواد الخام والأسواق لتصريف منتجاتها، فكان ذلك دافعًا لحركة الكشوف الجغرافية ثم قيام حركة الاستعمار.'},
+  {id:'q4',lesson:'l1',page:9,skill:'تذكر',stem:'تتمثل الفترات التاريخية التي اصطبغت بالصبغة الدينية في:',opts:['العصور القديمة.','العصور الوسطى.','العصور الحديثة.','التاريخ المعاصر.'],a:1,why:'سبب الإجابة في الكتاب ص٩: تميزت العصور الوسطى بأحداث دينية هامة منها انتشار المسيحية وسيطرة الكنيسة الكاثوليكية في أوروبا، ثم ظهور الإسلام في القرن السابع الميلادي وانتشار الفتوحات الإسلامية.'},
+  {id:'q5',lesson:'l1',page:9,skill:'تقويم',stem:'«كان الشرق منارة الحضارة الإنسانية في العصور القديمة». أي العبارات التالية تسند هذه العبارة تاريخيًا؟',opts:['ظهور الحضارات الإنسانية أولًا في مصر والعراق القديم وفارس وفينيقيا.','قيام الثورة الصناعية في أوروبا.','سقوط الإمبراطورية الرومانية الغربية.','هبوط الإنسان على سطح القمر.'],a:0,why:'سبب الإجابة في الكتاب ص٩: لأن الحضارات الإنسانية ظهرت أولًا في مصر وبلاد العراق القديم وبلاد فارس وفينيقيا، وهم ينتمون إلى منطقة الشرق الأوسط.'},
+  {id:'q6',lesson:'l1',page:9,skill:'تحليل',stem:'أيد صحة العبارة: تفاعل الإنسان مع البيئة كان له أثر في بناء الحضارات المختلفة.',opts:['صحيحة: الحضارة المصرية والعراقية قامتا على الأنهار والسهول الفيضية، وفينيقيا على موقعها البحري.','صحيحة: لأن الحضارات قامت كلها في أوروبا.','غير صحيحة: البيئة لم تؤثر في الحضارات.','غير صحيحة: الحضارة نتاج الدين وحده.'],a:0,why:'الكتاب ص١٠: كان لتفاعل الإنسان مع البيئة بهدف تحسين ظروف حياته أثر في بناء الحضارات، كالحضارة المصرية القديمة وحضارة بلاد العراق القديم اللتين استفادتا من الأنهار والسهول الفيضية، والحضارة الفينيقية التي تأثرت بموقعها على البحر المتوسط.'}
+ ],
+ sources:[
+  {id:'s1',kind:'نقش على حجر',title:'حجر بالرمو',page:26,text:'لوحة كبيرة من حجر الديوريت الأسود، يبلغ طولها حوالي مترين، عُثر عليها في مدينة منف. تحتوي على أسماء جميع من حكموا مصر منذ عصر ما قبل الأسرات وحتى ثالث ملوك الأسرة الخامسة، وعلى أهم الأحداث التاريخية: الحروب، وإقامة المعابد، وإقامة التماثيل الكبيرة ذات الأهمية الخاصة.',
+   moves:[{q:'ما نوع المصدر؟ ومن أي زمن؟',hint:'أولي أم ثانوي؟ معاصر للأحداث أم مكتوب بعدها؟',model:'مصدر أولي؛ نقش معاصر للأحداث، وينتمي لزمن وقوعها.'},{q:'ما المعلومات التي يقدمها ولا يقدمها مصدر آخر؟',hint:'أسماء الملوك، الأحداث، التسلسل الزمني.',model:'يقدم قائمة بأسماء من حكموا مصر وأهم الأحداث، ولذلك استُخدم في ترتيب ملوك مصر الفرعونية مع قوائم الكرنك وأبيدوس وسقارة.'},{q:'ما الذي يهمله أو لا يستطيع تقديمه؟',hint:'هل يشرح الحياة اليومية للفلاح؟ هل يمثل كل المصريين؟',model:'يهتم بالملوك والأحداث الرسمية أكثر من حياة الناس اليومية، وهو نقش رسمي يعبر عن رؤية السلطة.'},{q:'كيف تستخدمه في دراسة الحضارة؟',hint:'اربطه بدرس مصادر دراسة الحضارات.',model:'مادة مؤرخة تساعد على التأريخ للأسرات وتوثيق الأحداث، وتُقرأ مع مصادر أخرى للتحقق.'}]},
+  {id:'s2',kind:'بردية طبية',title:'بردية إيبرس',page:27,text:'بردية طبية ترجع أهميتها إلى أنها تعد أقدم مخطوطة علمية محفوظة قدمتها الحضارة المصرية القديمة، ومرجعًا مهمًا لأمراض الباطنة والعيون والجلد والأطراف والنساء وبعض الجراحات، وتتضمن بعض المصطلحات الخاصة بالتشريح الفسيولوجي والعلاج.',
+   moves:[{q:'لماذا تُعد مصدرًا أوليًا؟',hint:'الزمن والمادة.',model:'لأنها مكتوبة على ورق البردى في زمن وقوع الحدث نفسه، فهي معاصرة.'},{q:'ماذا تكشف عن المجتمع؟',hint:'الطب، المعرفة، من يكتب؟',model:'تكشف مستوى الطب المصري القديم وتنوع التخصصات (باطنة، عيون، جلد، أطراف، نساء، جراحات) ووجود مصطلحات تشريحية.'},{q:'لماذا لم تكن البرديات متاحة للجميع؟',hint:'راجع فقرة استخدام ورق البردى.',model:'لصعوبة الحصول عليه (من أهم السلع التجارية المصرية) وصعوبة مسح الحبر عنه، فكان يستخدم في المدارس والمعابد المتقدمة والوثائق المهمة.'},{q:'ما سؤال بحثي تفتحه لك؟',hint:'من كان يعالج؟ هل الطب كان للنخبة فقط؟',model:'مدى انتشار المعرفة الطبية بين طبقات المجتمع، وهو ما تحتاج معه إلى الأوستراكا والشواهد الأخرى.'}]},
+  {id:'s3',kind:'نقود',title:'العملة كوثيقة تاريخية',page:28,text:'النقود والمسكوكات قطع معدنية تحمل ختمًا من السلطة العامة لضمان وزنها ودرجة نقائها، وتعد مادة مؤرخة يمكن من خلالها تحديد العصور التاريخية، والأحداث السياسية من خلال النقوش والكتابات، والملوك والحكام من خلال الصور والكتابات، والحالة الاقتصادية من خلال نوع المعدن المصنوع منه العملة.',
+   moves:[{q:'ما الذي تثبته العملة منفردة؟',hint:'أربعة أشياء يذكرها الكتاب.',model:'العصر التاريخي، والحدث السياسي، والحاكم، والحالة الاقتصادية من نوع المعدن.'},{q:'لماذا نصدق ختمها؟',hint:'السلطة العامة.',model:'لأن الختم من السلطة العامة يضمن الوزن ودرجة النقاء، فهي وثيقة رسمية لا نقش شخصي.'},{q:'ما حدود دلالتها؟',hint:'هل تعكس اقتصاد الناس أم الدولة؟',model:'تعكس اقتصاد الدولة والتجارة الرسمية أكثر من حياة الفقراء، الذين نعرفهم من الأوستراكا.'},{q:'كيف تقارنها بالبردية؟',hint:'راجع جدول أنواع المصادر.',model:'كلتاهما أولية ومعاصرة، لكن البردية أوسع في المحتوى، والعملة أدق في التأريخ الرسمي.'}]}
+ ]
+};
+</script>
+<script>
+const LS='mihwar.v1';
+const S=Object.assign({answered:{},lab:{},last:null,seen:{}},JSON.parse(localStorage.getItem(LS)||'{}'));
+const save=()=>localStorage.setItem(LS,JSON.stringify(S));
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const pct=(a,b)=>b?Math.round(a*100/b):0;
+
+function block(b){
+ if(b.t==='h3')return `<h3>${b.v}</h3>`;
+ if(b.t==='p')return `<p>${b.v}</p>`;
+ if(b.t==='def')return `<div class="def"><b>تعريف</b>${b.v}</div>`;
+ if(b.t==='quote')return `<blockquote>${b.v}${b.src?`<div class="src-line" style="border:0;padding:0;margin:8px 0 0">— ${b.src}</div>`:''}</blockquote>`;
+ if(b.t==='ul')return `<ul>${b.v.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+ if(b.t==='table')return `<div style="overflow:auto"><table><thead><tr>${b.head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+ return '';
+}
+
+function lessonList(){
+ return DATA.units.map(u=>`
+  <div class="card" style="margin-bottom:16px">
+   <span class="tag">${u.n} · ص ${u.page}</span>
+   <h3>${u.title}</h3>
+   <div class="grid g3" style="margin-top:12px">
+    ${u.lessons.map(id=>{const l=DATA.lessons[id];const done=S.seen[id];
+      return `<a class="card flat" href="#/lesson/${id}" style="text-decoration:none;color:inherit;border-color:${done?'var(--nile)':'var(--line)'}">
+       <div style="display:flex;justify-content:space-between;gap:8px;align-items:start">
+        <div><small class="muted">${l.n} · ص ${l.page}</small><h3 style="font-size:1rem;margin:2px 0 6px">${l.title}</h3></div>
+        ${done?'<span style="color:var(--ok);font-weight:700">✓</span>':''}
+       </div>
+       <small class="muted">${l.goals[0]}</small>
+      </a>`;}).join('')}
+   </div>
+   <p style="margin:12px 0 0"><small class="muted">بنك أسئلة الوحدة — ص ${u.bankPage}</small></p>
+  </div>`).join('');
+}
+
+function viewHome(){
+ const total=DATA.questions.length, done=Object.keys(S.answered).length, ok=Object.values(S.answered).filter(x=>x.ok).length;
+ return `
+ <section class="hero">
+  <svg viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 200 L240 120 L360 170 L560 90 L760 175 L980 110 L1200 180 L1440 130 L1440 220 L0 220Z" fill="#0f0e0b" opacity=".55"/><path d="M0 215 L200 165 L420 205 L640 150 L880 205 L1120 160 L1440 200 L1440 220 L0 220Z" fill="#0b0a08" opacity=".7"/></svg>
+  <div class="wrap">
+   <span class="eyebrow">◷ محرك تفكير تاريخي — مش بنك حفظ</span>
+   <h1>التاريخ مش تواريخ تحفظها.<br>التاريخ إنك <em>تقرأ مصدرًا</em> وتعرف مين كتبه وليه.</h1>
+   <p class="lede">منصة للصف الأول الثانوي مبنية على كتاب الامتحان ٢٠٢٧: خط زمن حي، وورشة تحلل فيها المصادر الأصلية بنفسك، ومحرك إتقان يتذكر أخطاءك ويرجعها لك في وقتها.</p>
+   <div class="hero-actions">
+    <a class="btn gold" href="#/lab">ابدأ من ورشة المؤرخ</a>
+    <a class="btn ghost" href="#/timeline">جرّب خط الزمن</a>
+    <a class="btn ghost" href="#/lesson/l1">اقرأ الدرس الأول</a>
+   </div>
+   <div style="display:flex;gap:22px;margin-top:26px;flex-wrap:wrap;color:#cfc5ad;font-size:.88rem">
+    <span>${DATA.units.length} وحدات · ٩ دروس في المنهج</span><span>${total} سؤالًا بأجوبتها من الكتاب</span><span>${DATA.sources.length} مصادر أصلية للتحليل</span>
+   </div>
+  </div>
+ </section>
+ <section class="section"><div class="wrap">
+  <span class="kicker">الفكرة</span>
+  <h2>إيه اللي مختلف هنا؟</h2>
+  <div class="grid g3" style="margin-top:18px">
+   <div class="card"><span class="tag">١</span><h3>ورشة المؤرخ</h3><p>بتاخد مصدرًا أصليًا (حجر بالرمو، بردية إيبرس، عملة) وتجاوب أربع خطوات: مين كتبه؟ ليه؟ إيه اللي يقوله؟ وإيه اللي يهمله؟ بعدها تشوف نموذج إجابة مبني على نص الكتاب. دي المهارة اللي الأسئلة الجديدة بتقيسها، ومحدش بيدرّبها.</p></div>
+   <div class="card"><span class="tag">٢</span><h3>خط زمن حي</h3><p>أربعة عصور بتواريخها من جدول الكتاب ص٦، واضغط على أي عصر تشوف ملامحه وأحداثه الجانبية. مش صورة في الكتاب، ده مقياس بتتحرك عليه.</p></div>
+   <div class="card"><span class="tag">٣</span><h3>محرك إتقان</h3><p>كل سؤال مربوط بدرس ومهارة (تذكر، فهم، تطبيق، تحليل، تقويم). لما تغلط، السؤال يرجع لك في مراجعة لاحقة، وشريط إتقان الدرس بيتحرك من إجاباتك الحقيقية مش من عدد الصفحات اللي فتحتها.</p></div>
+  </div>
+  <div class="card" style="margin-top:16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+   <div class="ring" style="--p:${pct(ok,total)}"><span>${pct(ok,total)}%</span></div>
+   <div style="flex:1;min-width:200px"><b style="font-family:var(--f-head)">تقدُّمك</b><div class="bar" style="margin-top:8px"><i style="width:${pct(ok,total)}%"></i></div><small class="muted">${ok} إجابة صحيحة من ${total} · ${done} سؤالًا جرّبته</small></div>
+   <a class="btn sm" href="#/dash">لوحة التقدم</a>
+  </div>
+ </div></section>
+ <section class="section" style="background:var(--surface-2);border-block:1px solid var(--line)"><div class="wrap">
+  <span class="kicker">المنهج</span><h2>خريطة المنهج</h2>${lessonList()}
+  <p class="muted" style="font-size:.85rem">الوحدتان من صفحة المحتويات في الكتاب (ص٦ وص٦٤). الدروس ٤–٩ لسه بتتنقل من الكتاب؛ المفتوح للقراءة الآن هو الوحدة الأولى كاملة.</p>
+ </div></section>`;
+}
+
+function viewTimeline(){
+ const active=S.last||'anc';
+ return `<section class="section"><div class="wrap">
+  <span class="kicker">خط الزمن</span><h2>العصور التاريخية على مقياس واحد</h2>
+  <p class="muted">الجدول من الكتاب ص٦: بدأت العصور التاريخية باختراع الكتابة، وقسمها المؤرخون إلى أربعة. اضغط أي عصر.</p>
+  <div class="tl" style="margin-top:18px">
+   <div class="tl-head"><b>مقياس الزمن</b><span class="muted" style="font-size:.82rem">من أواخر الألف الرابعة ق.م إلى الآن</span>
+    <div class="tl-zoom"><button data-era="pre">ما قبل التاريخ</button><button data-era="con">اقفز للمعاصر</button></div></div>
+   <div class="tl-track">
+    <div class="tl-lane">${DATA.eras.map(e=>`<button class="tl-seg" data-era="${e.id}" data-active="${e.id===active}" style="flex:${e.w} 1 0;background:${e.id===active?e.color+'22':'transparent'}"><span style="font-weight:700;font-size:.8rem;color:${e.color}">${e.name}</span>${e.from}<br>${e.to}</button>`).join('')}</div>
+    <div class="tl-world">${DATA.eras.map(e=>`<div class="tl-seg" style="flex:${e.w} 1 0">${e.world}</div>`).join('')}</div>
+    <div class="tl-scale"><span>أواخر الألف الرابعة ق.م</span><span>٤٧٦م</span><span>١٤٥٣م</span><span>١٩١٤م</span><span>الآن</span></div>
+   </div>
+   <div class="tl-detail" id="tl-detail">${eraDetail(active)}</div>
+  </div>
+  <p class="muted" style="font-size:.82rem;margin-top:12px">تنبيه منهجي: التواريخ الميلادية تعد تنازليًا قبل الميلاد، فكلما كان الرقم أكبر كانت السنة أقدم (الكتاب ص٥).</p>
+ </div></section>`;
+}
+function eraDetail(id){
+ const e=DATA.eras.find(x=>x.id===id)||DATA.eras[1];
+ return `<h3>${e.name}</h3><div class="muted" style="font-size:.86rem">من ${e.from} إلى ${e.to}</div>
+ <ul class="facts">${e.facts.map(f=>`<li>${f}</li>`).join('')}</ul>
+ <span class="src">المصدر: الكتاب ص ${e.page}</span>`;
+}
+
+function viewLessons(){return `<section class="section"><div class="wrap"><span class="kicker">الدروس</span><h2>خريطة المنهج</h2>${lessonList()}</div></section>`;}
+
+function viewLesson(id){
+ const l=DATA.lessons[id]; if(!l)return viewLessons();
+ S.seen[id]=true;save();
+ const qs=DATA.questions.filter(q=>q.lesson===id);
+ return `<section class="section"><div class="wrap">
+  <p style="margin:0 0 8px"><a href="#/lessons">← كل الدروس</a></p>
+  <div class="lesson-grid">
+   <aside class="toc"><b>داخل الدرس</b>
+    ${l.blocks.filter(b=>b.t==='h3').map((b,i)=>`<a href="#sec${i}" data-jump="sec${i}">${b.v}</a>`).join('')}
+    <a href="#quiz-${id}" data-jump="quiz-${id}">أسئلة الدرس (${qs.length})</a>
+   </aside>
+   <div>
+    <div class="card" style="margin-bottom:14px">
+     <span class="tag">${l.n} · ص ${l.page}–${l.pages.split('–')[1]}</span>
+     <h1 style="margin:0 0 8px;font-size:clamp(1.4rem,1.1rem+1vw,2rem)">${l.title}</h1>
+     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${l.goals.map(g=>`<span style="font-size:.78rem;background:var(--nile-soft);color:var(--nile-2);border-radius:var(--pill);padding:3px 10px">${g}</span>`).join('')}</div>
+    </div>
+    <article class="reader">
+     <p class="src-line">المحتوى منقول من ${SRC} — ${l.n}، ص ${l.pages}. الأرقام والتواريخ مُتحقَّق منها من صفحات الكتاب.</p>
+     ${l.blocks.map((b,i)=>{const head=l.blocks.slice(0,i).filter(x=>x.t==='h3').length;return b.t==='h3'?`<div id="sec${head-1}">${block(b)}</div>`:block(b);}).join('')}
+    </article>
+    <div id="quiz-${id}" style="margin-top:22px">
+     <h2>أسئلة الدرس</h2>
+     ${qs.length?qs.map(q=>qCard(q)).join(''):'<p class="muted">أسئلة هذا الدرس بتتنقل من بنك الكتاب (ص ٥٤ وما بعدها) — قيد الإدراج.</p>'}
+    </div>
+   </div>
+  </div>
+ </div></section>`;
+}
+
+function qCard(q){
+ const st=S.answered[q.id];
+ return `<div class="q" id="${q.id}">
+  <div class="qmeta"><i>${q.skill}</i><i>ص ${q.page}</i>${st?`<i style="color:${st.ok?'var(--ok)':'var(--brick)'}">${st.ok?'أجبتها صح':'تحتاج مراجعة'}</i>`:''}</div>
+  <div class="stem">${q.stem}</div>
+  <div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-q="${q.id}" data-i="${i}" ${st?'disabled':''}><b>${'أبجد'[i]}</b><span>${o}</span></button>`).join('')}</div>
+  <div class="explain ${st?'show':''}" id="ex-${q.id}"><b>سبب الإجابة (من الكتاب):</b> ${q.why}</div>
+ </div>`;
+}
+
+function viewQuiz(){
+ const skills=[...new Set(DATA.questions.map(q=>q.skill))];
+ return `<section class="section"><div class="wrap">
+  <span class="kicker">بنك الأسئلة</span><h2>${DATA.questions.length} سؤالًا بأجوبتها وأسبابها</h2>
+  <p class="muted">كل سؤال منقول من الكتاب بصفحته، والإجابة مع سببها كما ورد في الكتاب — مفيش سؤال بإجابة مخمنة.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0">
+   <button class="btn sm" data-filter="all">الكل</button>
+   ${skills.map(s=>`<button class="btn sm ghost" style="color:var(--ink);border-color:var(--line-2)" data-filter="${s}">${s}</button>`).join('')}
+  </div>
+  <div id="qlist">${DATA.questions.map(q=>qCard(q)).join('')}</div>
+ </div></section>`;
+}
+
+function viewLab(){
+ return `<section class="section"><div class="wrap">
+  <span class="kicker">ورشة المؤرخ</span><h2>اقرا المصدر قبل ما تحفظ النتيجة</h2>
+  <p class="muted">لكل مصدر أربع خطوات. اكتب إجابتك الأول، وبعدها افتح نموذج الإجابة المبني على نص الكتاب وقارن.</p>
+  ${DATA.sources.map(s=>`
+   <div class="ws" style="margin:22px 0;align-items:start">
+    <div class="source-card"><span class="kind">${s.kind}</span><h3 style="margin:0 0 8px">${s.title}</h3><p style="margin:0">${s.text}</p><span class="src">الكتاب ص ${s.page}</span></div>
+    <div class="moves">
+     ${s.moves.map((m,i)=>`<div class="move"><label>${i+1}. ${m.q}</label><textarea data-lab="${s.id}-${i}" placeholder="اكتب إجابتك…">${S.lab[`${s.id}-${i}`]||''}</textarea><div class="hint">${m.hint}</div><div class="explain" id="m-${s.id}-${i}"><b>نموذج الإجابة:</b> ${m.model}</div><button class="btn sm ghost" style="color:var(--ink);border-color:var(--line-2);margin-top:8px" data-model="m-${s.id}-${i}">قارن بنموذج الإجابة</button></div>`).join('')}
+    </div>
+   </div>`).join('')}
+ </div></section>`;
+}
+
+function viewDash(){
+ const total=DATA.questions.length;
+ const byLesson=Object.keys(DATA.lessons).map(id=>{
+  const qs=DATA.questions.filter(q=>q.lesson===id);
+  const ok=qs.filter(q=>S.answered[q.id]&&S.answered[q.id].ok).length;
+  return {id,l:DATA.lessons[id],n:qs.length,ok};
+ });
+ const wrong=DATA.questions.filter(q=>S.answered[q.id]&&!S.answered[q.id].ok);
+ return `<section class="section"><div class="wrap">
+  <span class="kicker">تقدُّمي</span><h2>لوحة الإتقان</h2>
+  <div class="card" style="margin-top:16px">
+   ${byLesson.map(b=>`<div class="stat"><div class="ring" style="--p:${pct(b.ok,b.n||1)}"><span>${pct(b.ok,b.n||1)}%</span></div><div class="txt"><b>${b.l.title}</b><small>${b.ok} من ${b.n} سؤالًا</small><div class="bar" style="margin-top:6px"><i style="width:${pct(b.ok,b.n||1)}%"></i></div></div></div>`).join('')}
+  </div>
+  <div class="card" style="margin-top:16px">
+   <h3>مراجعة الأخطاء (${wrong.length})</h3>
+   ${wrong.length?wrong.map(q=>`<p style="margin:0 0 8px"><a href="#/lesson/${q.lesson}">${q.stem.slice(0,70)}…</a> <small class="muted">ص ${q.page}</small></p>`).join(''):'<p class="muted">مفيش أخطاء مسجلة لسه. ابدأ بأسئلة الدرس الأول.</p>'}
+  </div>
+  <div class="card" style="margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+   <div style="flex:1;min-width:220px"><b>إجمالي</b><div class="bar" style="margin-top:6px"><i style="width:${pct(Object.values(S.answered).filter(x=>x.ok).length,total)}%"></i></div></div>
+   <button class="btn sm ghost" style="color:var(--ink);border-color:var(--line-2)" id="reset">إعادة ضبط تقدمي</button>
+  </div>
+ </div></section>`;
+}
+
+const routes={home:viewHome,timeline:viewTimeline,lessons:viewLessons,lab:viewLab,quiz:viewQuiz,dash:viewDash};
+function render(){
+ const h=location.hash.replace(/^#\/?/,'')||'home';
+ const parts=h.split('/');
+ let html='';
+ if(parts[0]==='lesson')html=viewLesson(parts[1]||'l1');
+ else html=(routes[parts[0]]||viewHome)();
+ app.innerHTML=html;
+ document.querySelectorAll('.nav button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.go===parts[0]||(parts[0]==='lesson'&&b.dataset.go==='lessons'))));
+ const t=DATA.questions.length,ok=Object.values(S.answered).filter(x=>x.ok).length;
+ document.getElementById('rail').style.width=pct(ok,t)+'%';
+ window.scrollTo({top:0,behavior:'instant'});
+}
+
+app.addEventListener('click',e=>{
+ const era=e.target.closest('[data-era]');
+ if(era){S.last=era.dataset.era;save();const d=document.getElementById('tl-detail');if(d){d.innerHTML=eraDetail(S.last);document.querySelectorAll('.tl-seg[data-era]').forEach(x=>x.dataset.active=String(x.dataset.era===S.last));}return;}
+ const opt=e.target.closest('.opt[data-q]');
+ if(opt){const q=DATA.questions.find(x=>x.id===opt.dataset.q);const i=+opt.dataset.i;
+  if(S.answered[q.id])return;
+  S.answered[q.id]={ok:i===q.a,tries:1,at:Date.now()};save();
+  document.querySelectorAll(`.opt[data-q="${q.id}"]`).forEach(b=>{const bi=+b.dataset.i;b.disabled=true;if(bi===q.a)b.dataset.state='right';else if(bi===i)b.dataset.state='wrong';});
+  document.getElementById('ex-'+q.id).classList.add('show');return;}
+ const model=e.target.closest('[data-model]');
+ if(model){document.getElementById(model.dataset.model).classList.add('show');return;}
+ const flt=e.target.closest('[data-filter]');
+ if(flt){const f=flt.dataset.filter;const list=document.getElementById('qlist');if(list)list.innerHTML=DATA.questions.filter(q=>f==='all'||q.skill===f).map(q=>qCard(q)).join('');return;}
+ if(e.target.id==='reset'){localStorage.removeItem(LS);location.reload();return;}
+ const jump=e.target.closest('[data-jump]');
+ if(jump){e.preventDefault();document.getElementById(jump.dataset.jump)?.scrollIntoView({behavior:'smooth'});return;}
+});
+app.addEventListener('input',e=>{const t=e.target.closest('textarea[data-lab]');if(t){S.lab[t.dataset.lab]=t.value;save();}});
+
+document.getElementById('btn-theme').onclick=e=>{const b=document.body;const night=b.dataset.theme==='night';b.dataset.theme=night?'day':'night';e.currentTarget.setAttribute('aria-pressed',String(!night));e.currentTarget.textContent=night?'☾':'☀';};
+document.getElementById('btn-font').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')==='true';document.documentElement.style.fontSize=on?'':'18.5px';e.currentTarget.setAttribute('aria-pressed',String(!on));};
+document.getElementById('btn-print').onclick=()=>window.print();
+window.addEventListener('hashchange',render);
+render();
+</script>
+</body>
+</html>
