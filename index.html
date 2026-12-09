@@ -66,13 +66,13 @@ small{font-size:.82rem}
 .rail i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold-2),var(--gold));transition:width .5s}
 
 /* hero machine */
-.machine{position:relative;min-height:min(88vh,760px);display:grid;align-items:end;overflow:hidden;border-bottom:1px solid var(--line)}
+.machine{position:relative;min-height:min(76vh,640px);display:grid;align-items:end;overflow:hidden;border-bottom:1px solid var(--line)}
 .scene{position:absolute;inset:0;z-index:0}
 .scene svg{position:absolute;inset-inline:0;bottom:0;width:100%;height:auto;min-height:62%}
 .scene .sky{position:absolute;inset:0;transition:background 1s ease}
 .scene .lvl{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
 .scene .lvl.on{opacity:1}
-.machine .wrap{padding:34px 0 150px}
+.machine .wrap{padding:30px 0 96px}
 .tagline{display:inline-flex;align-items:center;gap:8px;font-size:.76rem;letter-spacing:.6px;color:var(--gold);border:1px solid rgba(216,169,74,.45);padding:5px 13px;border-radius:var(--pill);margin-bottom:18px;background:rgba(216,169,74,.07)}
 .machine h1{color:#fff;max-width:24ch;text-wrap:balance}
 .machine h1 em{font-style:normal;color:var(--gold)}
@@ -596,6 +596,7 @@ function viewHome(){
   ${scenes()}
   <div class="wrap">
    <span class="tagline">◷ آلة زمن المنهج — اسحب المسطرة وشوف العصر بيتغير</span>
+   <h1>التاريخ مش سطور تحفظها.<br>دي <em>مسطرة زمن</em> بتحركها بإيدك.</h1>
    <div class="clock"><span class="yr mono" id="yr">${st.y}</span><span class="er" id="er">${st.era}</span><span class="ep">الكتاب ص ${st.page}</span></div>
    <p class="lede" id="fact">${st.fact}</p>
    <div class="ruler">
