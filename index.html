@@ -66,13 +66,13 @@ small{font-size:.82rem}
 .rail i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold-2),var(--gold));transition:width .5s}
 
 /* hero machine */
-.machine{position:relative;min-height:min(76vh,640px);display:grid;align-items:end;overflow:hidden;border-bottom:1px solid var(--line)}
+.machine{position:relative;min-height:min(78vh,680px);display:grid;align-items:center;overflow:hidden;border-bottom:1px solid var(--line)}
 .scene{position:absolute;inset:0;z-index:0}
-.scene svg{position:absolute;inset-inline:0;bottom:0;width:100%;height:auto;min-height:62%}
+.scene svg{position:absolute;inset-inline:0;bottom:0;width:100%;height:auto;min-height:58%;opacity:.95;filter:saturate(1.15)}
 .scene .sky{position:absolute;inset:0;transition:background 1s ease}
 .scene .lvl{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
 .scene .lvl.on{opacity:1}
-.machine .wrap{padding:30px 0 96px}
+.machine .wrap{padding:70px 0 60px}
 .tagline{display:inline-flex;align-items:center;gap:8px;font-size:.76rem;letter-spacing:.6px;color:var(--gold);border:1px solid rgba(216,169,74,.45);padding:5px 13px;border-radius:var(--pill);margin-bottom:18px;background:rgba(216,169,74,.07)}
 .machine h1{color:#fff;max-width:24ch;text-wrap:balance}
 .machine h1 em{font-style:normal;color:var(--gold)}
@@ -531,6 +531,7 @@ const S=Object.assign({ans:{},lab:{},stamp:{},stop:0},JSON.parse(localStorage.ge
 const save=()=>localStorage.setItem(LS,JSON.stringify(S));
 const app=document.getElementById('app');
 const pct=(a,b)=>b?Math.round(a*100/b):0;
+const ar=n=>String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const SCENE={'s0':'#c9a24a','s1':'#d8a94a','s2':'#3fb6a8','s3':'#8b7fd4','s4':'#d4705f'};
 const ERA={anc:'#d8a94a',mid:'#8b7fd4',mod:'#3fb6a8',con:'#d4705f'};
 
@@ -559,33 +560,33 @@ function scenes(){
   <div class="sky" id="sky" style="background:linear-gradient(180deg,#0a0c10,#1a1510 55%,#2a1d10)"></div>
   <svg viewBox="0 0 1440 420" preserveAspectRatio="none">
    <g class="lvl on" id="lvl-s0">
-    <path d="M0 300 L180 250 L340 292 L520 236 L700 290 L900 240 L1120 296 L1440 250 L1440 420 L0 420Z" fill="#2a2116"/>
-    <path d="M0 360 L240 320 L460 366 L700 322 L980 368 L1220 326 L1440 360 L1440 420 L0 420Z" fill="#1a1510"/>
+    <path d="M0 300 L180 250 L340 292 L520 236 L700 290 L900 240 L1120 296 L1440 250 L1440 420 L0 420Z" fill="#3b2d1c"/>
+    <path d="M0 360 L240 320 L460 366 L700 322 L980 368 L1220 326 L1440 360 L1440 420 L0 420Z" fill="#241b12"/>
    </g>
    <g class="lvl" id="lvl-s1">
-    <path d="M0 420 L0 330 L120 330 L120 420Z" fill="#241c12"/>
-    <path d="M300 420 L420 210 L540 420Z" fill="#3a2c18"/><path d="M500 420 L640 160 L780 420Z" fill="#46351c"/>
-    <path d="M760 420 L880 240 L1000 420Z" fill="#3a2c18"/>
-    <rect x="1080" y="300" width="360" height="120" fill="#241c12"/>
+    <path d="M0 420 L0 330 L120 330 L120 420Z" fill="#332616"/>
+    <path d="M300 420 L420 210 L540 420Z" fill="#5a4322"/><path d="M500 420 L640 160 L780 420Z" fill="#6b5129"/>
+    <path d="M760 420 L880 240 L1000 420Z" fill="#5a4322"/>
+    <rect x="1080" y="300" width="360" height="120" fill="#332616"/>
    </g>
    <g class="lvl" id="lvl-s2">
-    <rect x="0" y="340" width="1440" height="80" fill="#14211f"/>
-    <path d="M120 340 L200 190 L280 340Z" fill="#1d3330"/><path d="M300 340 L400 150 L500 340Z" fill="#25423d"/>
-    <path d="M600 340 L700 200 L800 340Z" fill="#1d3330"/>
+    <rect x="0" y="340" width="1440" height="80" fill="#1b3230"/>
+    <path d="M120 340 L200 190 L280 340Z" fill="#2b4d48"/><path d="M300 340 L400 150 L500 340Z" fill="#356058"/>
+    <path d="M600 340 L700 200 L800 340Z" fill="#2b4d48"/>
     <rect x="900" y="250" width="40" height="90" fill="#2b4a44"/><rect x="960" y="230" width="40" height="110" fill="#2b4a44"/><rect x="1020" y="270" width="40" height="70" fill="#2b4a44"/>
    </g>
    <g class="lvl" id="lvl-s3">
-    <rect x="0" y="330" width="1440" height="90" fill="#161a24"/>
-    <path d="M200 330 L200 240 Q250 190 300 240 L300 330Z" fill="#222838"/>
-    <rect x="420" y="200" width="60" height="130" fill="#222838"/><circle cx="450" cy="190" r="34" fill="#222838"/>
-    <rect x="620" y="230" width="70" height="100" fill="#222838"/><path d="M620 230 L655 180 L690 230Z" fill="#222838"/>
+    <rect x="0" y="330" width="1440" height="90" fill="#1e2532"/>
+    <path d="M200 330 L200 240 Q250 190 300 240 L300 330Z" fill="#2f384c"/>
+    <rect x="420" y="200" width="60" height="130" fill="#2f384c"/><circle cx="450" cy="190" r="34" fill="#2f384c"/>
+    <rect x="620" y="230" width="70" height="100" fill="#2f384c"/><path d="M620 230 L655 180 L690 230Z" fill="#2f384c"/>
    </g>
    <g class="lvl" id="lvl-s4">
-    <rect x="0" y="320" width="1440" height="100" fill="#1a1c22"/>
-    <rect x="140" y="180" width="90" height="140" fill="#262a33"/><rect x="260" y="230" width="70" height="90" fill="#262a33"/>
-    <rect x="380" y="140" width="110" height="180" fill="#2b303b"/><rect x="520" y="250" width="90" height="70" fill="#262a33"/>
-    <rect x="660" y="120" width="80" height="200" fill="#2b303b"/><rect x="780" y="210" width="120" height="110" fill="#262a33"/>
-    <rect x="940" y="160" width="90" height="160" fill="#2b303b"/><rect x="1080" y="240" width="160" height="80" fill="#262a33"/>
+    <rect x="0" y="320" width="1440" height="100" fill="#242833"/>
+    <rect x="140" y="180" width="90" height="140" fill="#333a48"/><rect x="260" y="230" width="70" height="90" fill="#333a48"/>
+    <rect x="380" y="140" width="110" height="180" fill="#3b4353"/><rect x="520" y="250" width="90" height="70" fill="#333a48"/>
+    <rect x="660" y="120" width="80" height="200" fill="#3b4353"/><rect x="780" y="210" width="120" height="110" fill="#333a48"/>
+    <rect x="940" y="160" width="90" height="160" fill="#3b4353"/><rect x="1080" y="240" width="160" height="80" fill="#333a48"/>
    </g>
   </svg>
  </div>`;
@@ -630,7 +631,7 @@ function journey(){
     <div class="path">${u.lessons.map(id=>{const l=DATA.lessons[id];const qs=DATA.questions.filter(q=>q.lesson===id);
       const ok=qs.filter(q=>S.ans[q.id]&&S.ans[q.id].ok).length;
       return `<div class="stop ${ok===qs.length&&qs.length?'done':''}"><a href="#/station/${id}">
-        <div class="hd"><b>${l.n}: ${l.title}</b><small>ص ${l.page}</small><span class="pill" style="margin-inline-start:auto">${qs.length} سؤالًا</span></div>
+        <div class="hd"><b>${l.n}: ${l.title}</b><small>ص ${l.page}</small><span class="pill" style="margin-inline-start:auto">${ar(qs.length)} سؤالًا</span></div>
         <div class="bar"><i style="width:${pct(ok,qs.length||1)}%"></i></div>
        </a></div>`}).join('')}</div>
    </div>`).join('')}
@@ -654,7 +655,7 @@ function station(id){
     </div>
     <div class="card"><b>جوه المحطة</b>
      ${heads.map((h,k)=>`<a href="#s${k}">${h.v}</a>`).join('')}
-     <a href="#qs">أسئلة المحطة (${qs.length})</a>
+     <a href="#qs">أسئلة المحطة (${ar(qs.length)})</a>
      <a href="#/lab">مختبر المصادر</a>
     </div>
     <div class="card"><b>اسمع المحطة</b>
@@ -708,7 +709,7 @@ function lab(){
 function bank(){
  const skills=[...new Set(DATA.questions.map(q=>q.skill))];
  return `<section class="sec"><div class="wrap">
-  <span class="kick">البنك</span><h2>${DATA.questions.length} سؤالًا بسباب إجاباتها</h2>
+  <span class="kick">البنك</span><h2>${ar(DATA.questions.length)} سؤالًا بسبب إجاباتها</h2>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0">
    <button class="btn sm" data-filter="all">الكل</button>
    ${skills.map(s=>`<button class="btn sm ghost" data-filter="${s}">${s}</button>`).join('')}
@@ -727,13 +728,13 @@ function me(){
   <span class="kick">سجلي</span><h2>إتقانك محطة بمحطة</h2>
   <div class="card" style="margin-top:16px">
    ${rows.map(r=>`<div class="stat"><div class="ring" style="--p:${pct(r.o,r.n||1)}"><span>${pct(r.o,r.n||1)}%</span></div>
-    <div style="flex:1;min-width:0"><b style="font-family:var(--f-head)">${r.l.title}</b><div class="bar" style="margin-top:6px"><i style="width:${pct(r.o,r.n||1)}%"></i></div><small class="muted">${r.o} من ${r.n}</small></div></div>`).join('')}
+    <div style="flex:1;min-width:0"><b style="font-family:var(--f-head)">${r.l.title}</b><div class="bar" style="margin-top:6px"><i style="width:${pct(r.o,r.n||1)}%"></i></div><small class="muted">${ar(r.o)} من ${ar(r.n)}</small></div></div>`).join('')}
   </div>
   <div class="card" style="margin-top:14px"><h3>مراجعة الأخطاء (${wrong.length})</h3>
    ${wrong.length?wrong.map(q=>`<p style="margin:0 0 8px"><a href="#/station/${q.lesson}">${q.stem.slice(0,70)}…</a> <small class="muted">ص ${q.page}</small></p>`).join(''):'<p class="muted">لسه مفيش أخطاء مسجلة.</p>'}
   </div>
   <div class="card" style="margin-top:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
-   <div style="flex:1;min-width:200px"><b>الإجمالي</b><div class="bar" style="margin-top:6px"><i style="width:${pct(ok,total)}%"></i></div><small class="muted">${ok} صح من ${total}</small></div>
+   <div style="flex:1;min-width:200px"><b>الإجمالي</b><div class="bar" style="margin-top:6px"><i style="width:${pct(ok,total)}%"></i></div><small class="muted">${ar(ok)} صح من ${ar(total)}</small></div>
    <button class="btn sm ghost" id="reset">إعادة ضبط</button>
   </div>
  </div></section>`;
@@ -786,7 +787,7 @@ app.addEventListener('click',e=>{
   cs.forEach((c,k)=>{const on=!!S.lab[id+':'+k];if(on&&c[1])good++;if(on&&!c[1])bad++});
   const total=cs.filter(c=>c[1]).length;
   const box=document.getElementById('v-'+id);
-  box.innerHTML=`<b>الحكم:</b> علّمت صح على ${good} من ${total} دليلًا، وعلّمت ${bad} دليلًا مش موجود في المصدر. ${good===total&&bad===0?'تمام — دي قراءة أمينة للمصدر.':'راجع الأدلة اللي علّمتها وقارنها بنص المصدر فوق.'}`;
+  box.innerHTML=`<b>الحكم:</b> علّمت صح على ${ar(good)} من ${ar(total)} دليلًا، وعلّمت ${ar(bad)} دليلًا مش موجود في المصدر. ${good===total&&bad===0?'تمام — دي قراءة أمينة للمصدر.':'راجع الأدلة اللي علّمتها وقارنها بنص المصدر فوق.'}`;
   box.classList.add('show');return}
  const m=e.target.closest('[data-model]');if(m){document.getElementById(m.dataset.model).classList.add('show');return}
  const f=e.target.closest('[data-filter]');
