@@ -190,8 +190,9 @@ footer{background:#080a0c;border-top:1px solid var(--line);color:var(--mute);pad
 footer .wrap{display:flex;gap:14px;flex-wrap:wrap}
 @media (max-width:900px){
   .stgrid{grid-template-columns:1fr}
-  .side{position:static;display:flex;overflow-x:auto;gap:8px}
-  .side .card{min-width:240px}
+  .side{position:static;display:grid;grid-template-columns:1fr;gap:10px}
+  .side .card{min-width:0}
+  .side .card:last-child{order:-1}
   .mission{grid-template-columns:1fr}
   .nav{order:3;width:100%;overflow-x:auto;margin:0}
   .nav button{white-space:nowrap}
